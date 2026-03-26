@@ -5,9 +5,10 @@
 #include <SDL.h>
 #include <math.h>
 #include <stdio.h>
+#include <SDL_ttf.h>
 
-#define WIDTH 1920
-#define HEIGHT 1080
+#define WIDTH 1280
+#define HEIGHT 720
 #define N 500
 #define SCALE 50
 
@@ -16,6 +17,8 @@ int main(int argc, char *argv[]) {
         printf("Erreur SDL_Init : %s\n", SDL_GetError());
         return 1;
     }
+    TTF_Init();
+    TTF_Font *font = TTF_OpenFont("C:/Windows/Fonts/arial.ttf", 7);
 
     SDL_Window *window = SDL_CreateWindow(
         "Temps reel",
@@ -33,6 +36,7 @@ int main(int argc, char *argv[]) {
     double y[N];
     double t = 0.0;
 
+
     for (int i = 0; i < N; i++) {
         x[i] = i * 0.05;
     }
@@ -45,6 +49,7 @@ int main(int argc, char *argv[]) {
             }
         }
 
+
         for (int i = 0; i < N; i++) {
             y[i] = sinf(x[i] + t);
         }
@@ -52,10 +57,23 @@ int main(int argc, char *argv[]) {
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
         SDL_RenderClear(renderer);
 
+
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+        int mouse_x ;
+        int mouse_y ;
+        SDL_GetMouseState(&mouse_x , &mouse_y) ;
+        SDL_RenderDrawLine(renderer , mouse_x-10, mouse_y  , mouse_x+10 , mouse_y)  ;
+        SDL_RenderDrawLine(renderer , mouse_x , mouse_y +10  , mouse_x , mouse_y -10)  ;
         SDL_RenderDrawLine(renderer, 50, HEIGHT / 2, WIDTH - 50, HEIGHT / 2);
-        SDL_RenderDrawLine(renderer , 50 , 40 , 50, HEIGHT -40 ) ;
+        SDL_RenderDrawLine(renderer , 50 , 5 , 50, HEIGHT -5 ) ;
+        SDL_Color b ={0 , 0, 0, 255};
         for (int i = -(HEIGHT/2)-40 /SCALE ; i<=(HEIGHT/2)-40 /SCALE ; i++) {
+            char buffer[10];
+            sprintf(buffer , "%d" , i);
+            SDL_Surface *graduation =TTF_RenderText_Solid(font,buffer , b );
+            SDL_Texture *texture = SDL_CreateTextureFromSurface(renderer, graduation);
+            SDL_Rect rect ={20 , HEIGHT/2 - i*SCALE -8 , 15 , 15 };
+            SDL_RenderCopy(renderer, texture, NULL, &rect);
             SDL_RenderDrawLine(renderer , 40 , HEIGHT/2 - i*SCALE , 60 , HEIGHT/2 -i*SCALE) ;
         }
         SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
@@ -73,7 +91,7 @@ int main(int argc, char *argv[]) {
         SDL_RenderPresent(renderer);
 
         t += 0.05;
-        SDL_Delay(16);
+        SDL_Delay(2);
     }
 
     SDL_DestroyRenderer(renderer);
