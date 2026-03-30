@@ -10,7 +10,7 @@ static void envoyer_lettre_c(GtkWidget *widget, gpointer data) {
         if (!WriteFile(hSerial, &cmd, 1, &bytesWritten, NULL)) {
             g_printerr("Erreur ecriture\n");
         } else {
-            g_print("Lettre 'C' envoyée au STM32 !\n");
+            g_print("Lettre 'C' envoyee\n");
         }
     }
 }
