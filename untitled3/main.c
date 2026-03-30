@@ -6,6 +6,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <SDL_ttf.h>
+#include "display.h"
 
 #define WIDTH 1280
 #define HEIGHT 720
@@ -13,7 +14,7 @@
 #define SCALE 50
 
 int main(int argc, char *argv[]) {
-    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
+   /* if (SDL_Init(SDL_INIT_VIDEO) != 0) {
         printf("Erreur SDL_Init : %s\n", SDL_GetError());
         return 1;
     }
@@ -51,7 +52,7 @@ int main(int argc, char *argv[]) {
 
 
         for (int i = 0; i < N; i++) {
-            y[i] = sinf(x[i] + t);
+            y[i] = sinf(x[i] +t );
         }
 
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
@@ -98,4 +99,6 @@ int main(int argc, char *argv[]) {
     SDL_DestroyWindow(window);
     SDL_Quit();
     return 0;
+    */
+    main2(20) ;
 }
