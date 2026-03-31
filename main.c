@@ -3,8 +3,10 @@
 
 static void envoyer_lettre_c(GtkWidget *widget, gpointer data) {
     HANDLE hSerial = (HANDLE)data;
-    char cmd = 'C';
+    char cmd = 'c';
     DWORD bytesWritten;
+    DWORD bytesRead;
+    char buffer[100];
 
     if (hSerial != INVALID_HANDLE_VALUE) {
         if (!WriteFile(hSerial, &cmd, 1, &bytesWritten, NULL)) {
@@ -13,13 +15,20 @@ static void envoyer_lettre_c(GtkWidget *widget, gpointer data) {
             g_print("Lettre 'C' envoyee\n");
         }
     }
+    if(ReadFile(hSerial, buffer, sizeof(buffer)-1, &bytesRead, NULL)){
+        if(bytesRead>0){
+            buffer[bytesRead]='\0';
+            printf("Recu: %s\n", buffer);
+            printf("BytesRead= %d\n", bytesRead);
+        }
+    }
 }
 
 int main(int argc, char *argv[]) {
     GtkWidget *window, *button;
     HANDLE hSerial;
 
-    hSerial = CreateFile("COM3", GENERIC_READ | GENERIC_WRITE, 0, NULL, OPEN_EXISTING, 0, NULL);
+    hSerial = CreateFile("COM5", GENERIC_READ | GENERIC_WRITE, 0, NULL, OPEN_EXISTING, 0, NULL);
 
     if (hSerial == INVALID_HANDLE_VALUE) {
         g_printerr("Probleme d'ouverture de COM.\n");
