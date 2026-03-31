@@ -11,7 +11,9 @@ add_executable(untitled3 main.c
         display.c
         display.h
         Traitement.c
-        Traitement.h)
+        Traitement.h
+        Serie.c
+        Serie.h)
 
 target_link_libraries(untitled3 PRIVATE SDL2::SDL2 SDL2::SDL2main SDL2_ttf::SDL2_ttf)
 

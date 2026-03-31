@@ -8,6 +8,8 @@
 #include <stdio.h>
 #include <SDL_ttf.h>
 #include <time.h>
+#include "Serie.h"
+
 
 #include "Traitement.h"
 
@@ -97,7 +99,7 @@ int main2( int temps ) {
             last_adc_time += dt_adc;
         }*/
 
-            y[j]= sin(t) ;
+            y[j]= main3()*3.3/4095 ;
             SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
             if (j==0) {
                 SDL_RenderDrawLine(renderer ,50 + j * 2 -2 , HEIGHT / 2 - (int)(y[j] * SCALE)  , 50 + j * 2 +2 , HEIGHT / 2 - (int)(y[j] * SCALE));

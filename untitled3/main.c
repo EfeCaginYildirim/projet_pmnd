@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <SDL_ttf.h>
 #include "display.h"
+#include "Serie.h"
 
 #define WIDTH 1280
 #define HEIGHT 720
@@ -100,5 +101,5 @@ int main(int argc, char *argv[]) {
     SDL_Quit();
     return 0;
     */
-    main2(20) ;
+    main2(10) ;
 }
