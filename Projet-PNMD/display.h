@@ -4,8 +4,8 @@
 
 #ifndef UNTITLED3_DISPLAY_H
 #define UNTITLED3_DISPLAY_H
-#define WIDTH 1280
-#define HEIGHT 720
-#define SCALE 25
+#define WIDTH 1920
+#define HEIGHT 1080
+#define SCALE 100
 int main2( int temps );
 #endif //UNTITLED3_DISPLAY_H

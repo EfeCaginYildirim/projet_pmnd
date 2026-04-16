@@ -4,8 +4,9 @@
 #include <windows.h>
 #include <stdio.h>
 #include "Serie.h"
+#include <stdlib.h>
 
-int main3() {
+int liaison_serie() {
     HANDLE hSerial;
     DCB dcbSerialParams = {0};
     COMMTIMEOUTS timeouts = {0};
@@ -58,9 +59,9 @@ int main3() {
         return 1;
     }
 
-    printf("Port ouvert. Lecture en cours...\n");
+    //printf("Port ouvert. Lecture en cours...\n");
 
-    char  buffer[100];
+    char buffer[100];
     DWORD bytesRead;
     DWORD bytesWritten;
 
@@ -71,7 +72,7 @@ int main3() {
         if (ReadFile(hSerial, buffer, sizeof(buffer) - 1, &bytesRead, NULL)) {
             if (bytesRead > 0) {
                 buffer[bytesRead] = '\0';
-                printf("Recu: %s\n", buffer);
+              //printf("Recu: %d\n", atoi(buffer));
             }
         }
 
@@ -83,6 +84,6 @@ int main3() {
 
 
     CloseHandle(hSerial);
-    return (int)buffer ;
+    return atoi(buffer);
 
 }

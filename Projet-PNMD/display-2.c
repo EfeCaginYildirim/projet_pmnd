@@ -6,12 +6,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "Traitement.h"
+#include "time.h"
+#include "Serie.h"
+#include "display-2.h"
 
 #define WIDTH 1280
 #define HEIGHT 720
 #define MAX_POINTS 50000
 
-int main(int argc, char *argv[]) {
+
+int display(int argc, char *argv[]) {
   srand((unsigned int)time(NULL));
 
   if (SDL_Init(SDL_INIT_VIDEO) != 0) {
@@ -59,7 +63,7 @@ int main(int argc, char *argv[]) {
   // Paramètres temporels
   double t = 0.0;
   double sample_dt = 0.005;    // intervalle d'échantillonnage (5ms)
-  int samples_per_frame = 3;   // combien de points par frame de rendu
+  int samples_per_frame = 1;   // combien de points par frame de rendu
 
   // Zone de tracé
   int originX = 70;            // marge gauche (pour les graduations)
@@ -107,10 +111,12 @@ int main(int argc, char *argv[]) {
     //    Chaque frame, on ajoute `samples_per_frame`
     //    nouveaux points au buffer
     // ==============================================
+
     for (int s = 0; s < samples_per_frame && num_points < MAX_POINTS; s++) {
       // Signal brut : sinusoïde + bruit aléatoire
       double noise = ((rand() % 100) - 50) / 50.0;  // bruit ±1
-      double raw = 2.0 * sin(2.0 * M_PI * 0.5 * t) + noise * 0.3;
+     // double raw = 2.0 * sin(2.0 * M_PI * 0.5 * t) + noise * 0.3;
+      double raw = (double)liaison_serie()*3.3/4095 ;
 
       // Filtrage par moyenne glissante
       double filtered = moyenne_glissante(raw);

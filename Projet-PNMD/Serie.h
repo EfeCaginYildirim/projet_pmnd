@@ -4,5 +4,5 @@
 
 #ifndef UNTITLED3_SERIE_H
 #define UNTITLED3_SERIE_H
-int main3();
+int liaison_serie();
 #endif //UNTITLED3_SERIE_H

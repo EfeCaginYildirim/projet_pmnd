@@ -74,7 +74,7 @@ int main2( int temps ) {
     double *x = malloc(N * sizeof(double));
     double *y = malloc(N * sizeof(double));
     double t=0 ;
-    double zoomX = 0.5;
+    double zoomX = 2;
     double zoomY = SCALE;
     double last_adc_time = 0;
     double dt_adc =0.001 ;
@@ -99,7 +99,8 @@ int main2( int temps ) {
             last_adc_time += dt_adc;
         }*/
 
-            y[j]= main3()*3.3/4095 ;
+        y[j]= (double)liaison_serie()*3.3/4095 ;
+
             SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
             if (j==0) {
                 SDL_RenderDrawLine(renderer ,50 + j * 2 -2 , HEIGHT / 2 - (int)(y[j] * SCALE)  , 50 + j * 2 +2 , HEIGHT / 2 - (int)(y[j] * SCALE));
