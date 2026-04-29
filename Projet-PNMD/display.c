@@ -3,12 +3,12 @@
 //
 
 #include "display.h"
-#include <SDL.h>
+#include <SDL2/SDL.h>
 #include <math.h>
 #include <stdio.h>
-#include <SDL_ttf.h>
+#include <SDL2/SDL_ttf.h>
 #include <time.h>
-#include "Serie.h"
+#include "serie-linux.h"
 
 
 #include "Traitement.h"
@@ -99,7 +99,7 @@ int main2( int temps ) {
             last_adc_time += dt_adc;
         }*/
 
-        y[j]= (double)liaison_serie()*3.3/4095 ;
+        y[j]= (double)lecture_liaison_serie()*3.3/4095 ;
 
             SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
             if (j==0) {

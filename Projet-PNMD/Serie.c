@@ -1,7 +1,8 @@
 //
 // Created by enzoa on 31/03/2026.
 //
-#include <windows.h>
+/*
+include <windows.h>
 #include <stdio.h>
 #include "Serie.h"
 #include <stdlib.h>
@@ -87,3 +88,4 @@ int liaison_serie() {
     return atoi(buffer);
 
 }
+*/

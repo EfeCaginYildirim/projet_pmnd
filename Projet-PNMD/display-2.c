@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include "Traitement.h"
 #include "time.h"
-#include "Serie.h"
+#include "serie-linux.h"
 #include "display-2.h"
 
 #define WIDTH 1280
@@ -15,7 +15,7 @@
 #define MAX_POINTS 50000
 
 
-int display(int argc, char *argv[]) {
+int display() {
   srand((unsigned int)time(NULL));
 
   if (SDL_Init(SDL_INIT_VIDEO) != 0) {
@@ -71,6 +71,7 @@ int display(int argc, char *argv[]) {
   int plotRight = WIDTH - 30;  // marge droite
 
   int running = 1;
+  init_liaison_serie ;
 
   while (running) {
     // ==============================================
@@ -116,7 +117,7 @@ int display(int argc, char *argv[]) {
       // Signal brut : sinusoïde + bruit aléatoire
       double noise = ((rand() % 100) - 50) / 50.0;  // bruit ±1
      // double raw = 2.0 * sin(2.0 * M_PI * 0.5 * t) + noise * 0.3;
-      double raw = (double)liaison_serie()*3.3/4095 ;
+      double raw = (double)lecture_liaison_serie()*3.3/4095 ;
 
       // Filtrage par moyenne glissante
       double filtered = moyenne_glissante(raw);
