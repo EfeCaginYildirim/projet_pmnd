@@ -12,7 +12,7 @@
 
 #define VALEUR 50
 
-double buffer[VALEUR];
+double bufferTraitement[VALEUR];
 int indx = 0;
 int count = 0;
 double sum = 0;
@@ -21,7 +21,7 @@ double moyenne_glissante(double new_value) {
 
   if (count < VALEUR) {
     // phase de remplissage
-    buffer[indx] = new_value;
+    bufferTraitement[indx] = new_value;
     sum += new_value;
 
     indx = (indx + 1) % VALEUR;
@@ -29,8 +29,8 @@ double moyenne_glissante(double new_value) {
 
     return sum / count;
   } else {
-    sum -= buffer[indx];
-    buffer[indx] = new_value;
+    sum -= bufferTraitement[indx];
+    bufferTraitement[indx] = new_value;
     sum += new_value;
 
     indx = (indx + 1) % VALEUR;
