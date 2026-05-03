@@ -13,6 +13,104 @@
 
 #include "Traitement.h"
 
+void draw_grid(SDL_Renderer *renderer, double zoomX, double zoomY) {
+    SDL_SetRenderDrawColor(renderer, 220, 220, 220, 255);
+    int pixels_per_sec = (int)(zoomX / 0.016);
+    if (pixels_per_sec > 0) {
+        for (int i = 50; i <= WIDTH - 50; i += pixels_per_sec) {
+            SDL_RenderDrawLine(renderer, i, 5, i, HEIGHT - 5);
+        }
+    }
+    int limit = ((HEIGHT/2)+40) / zoomY;
+    if (limit > 500) limit = 500;
+    for (int i = -limit; i <= limit; i++) {
+        SDL_RenderDrawLine(renderer, 50, HEIGHT/2 - i*zoomY, WIDTH - 50, HEIGHT/2 - i*zoomY);
+    }
+}
+
+void draw_background(SDL_Renderer *renderer, TTF_Font *font, double zoomX, double zoomY) {
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    SDL_RenderClear(renderer);
+
+    draw_grid(renderer, zoomX, zoomY);
+
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderDrawLine(renderer, 50, HEIGHT / 2, WIDTH - 50, HEIGHT / 2);
+    SDL_RenderDrawLine(renderer, 50, 5, 50, HEIGHT - 5);
+
+    SDL_Color b = {0, 0, 0, 255};
+    int limit = ((HEIGHT/2)+40) / zoomY;
+    if (limit > 500) limit = 500;
+    
+    // Axe Y (Volts)
+    for (int i = -limit; i <= limit; i++) {
+        char buffer[10];
+        sprintf(buffer, "%dV", i);
+        if (font != NULL && i != 0) {
+            SDL_Surface *graduation = TTF_RenderText_Solid(font, buffer, b);
+            if (graduation) {
+                SDL_Texture *texture = SDL_CreateTextureFromSurface(renderer, graduation);
+                SDL_Rect rect = {15, HEIGHT/2 - i*zoomY - 8, 25, 15};
+                SDL_RenderCopy(renderer, texture, NULL, &rect);
+                SDL_FreeSurface(graduation);
+                SDL_DestroyTexture(texture);
+            }
+        }
+        SDL_RenderDrawLine(renderer, 40, HEIGHT/2 - i*zoomY, 60, HEIGHT/2 - i*zoomY);
+    }
+    
+    // Axe X (Secondes)
+    int pixels_per_sec = (int)(zoomX / 0.016);
+    if (pixels_per_sec > 0) {
+        for (int t = 0; 50 + t * pixels_per_sec <= WIDTH - 50; t++) {
+            char buffer[10];
+            sprintf(buffer, "%ds", t);
+            int x = 50 + t * pixels_per_sec;
+            if (font != NULL) {
+                SDL_Surface *graduation = TTF_RenderText_Solid(font, buffer, b);
+                if (graduation) {
+                    SDL_Texture *texture = SDL_CreateTextureFromSurface(renderer, graduation);
+                    SDL_Rect rect = {x - 10, HEIGHT / 2 + 10, 25, 15};
+                    SDL_RenderCopy(renderer, texture, NULL, &rect);
+                    SDL_FreeSurface(graduation);
+                    SDL_DestroyTexture(texture);
+                }
+            }
+            SDL_RenderDrawLine(renderer, x, HEIGHT / 2 - 5, x, HEIGHT / 2 + 5);
+        }
+    }
+}
+
+int handle_events(int *paused, double *zoomX, double *zoomY) {
+    SDL_Event event;
+    while (SDL_PollEvent(&event)) {
+        if (event.type == SDL_QUIT) {
+            return 1;
+        }
+        if (event.type == SDL_KEYDOWN) {
+            if (event.key.keysym.sym == SDLK_SPACE) {
+                *paused = !(*paused);
+            }
+            if (event.key.keysym.sym == SDLK_s) {
+                return 1;
+            }
+            if (event.key.keysym.sym == SDLK_UP) {
+                *zoomY *= 1.2;
+            }
+            if (event.key.keysym.sym == SDLK_DOWN) {
+                *zoomY /= 1.2;
+            }
+            if (event.key.keysym.sym == SDLK_RIGHT) {
+                *zoomX *= 1.2;
+            }
+            if (event.key.keysym.sym == SDLK_LEFT) {
+                *zoomX /= 1.2;
+            }
+        }
+    }
+    return 0;
+}
+
 int main2( int temps ) {
     srand(time(NULL));
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
@@ -20,7 +118,10 @@ int main2( int temps ) {
         return 1;
     }
     TTF_Init();
-    TTF_Font *font = TTF_OpenFont("C:/Windows/Fonts/arial.ttf", 9);
+    TTF_Font *font = TTF_OpenFont("/System/Library/Fonts/Supplemental/Arial.ttf", 9);
+    if (!font) {
+        printf("Erreur de chargement de la police (textes non affichés) : %s\n", TTF_GetError());
+    }
     SDL_Window *window = SDL_CreateWindow(
      "ADC",
      SDL_WINDOWPOS_CENTERED,
@@ -30,67 +131,26 @@ int main2( int temps ) {
      0
  );
     SDL_Renderer *renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
-    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-    SDL_RenderClear(renderer);
-    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-    SDL_RenderDrawLine(renderer, 50, HEIGHT / 2, WIDTH - 50, HEIGHT / 2);
-    SDL_RenderDrawLine(renderer , 50 , 5 , 50, HEIGHT -5 ) ;
-    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-    SDL_Color b ={0 , 0, 0, 255};
-    for (int i = -(HEIGHT/2)-40 /SCALE ; i<=(HEIGHT/2)-40 /SCALE ; i++) {
-        char buffer[10];
-        sprintf(buffer , "%d" , i);
-        SDL_Surface *graduation =TTF_RenderText_Solid(font,buffer , b );
-        SDL_Texture *texture = SDL_CreateTextureFromSurface(renderer, graduation);
-        SDL_Rect rect ={20 , HEIGHT/2 - i*SCALE -8 , 15 , 15 };
-        SDL_RenderCopy(renderer, texture, NULL, &rect);
-        SDL_RenderDrawLine(renderer , 40 , HEIGHT/2 - i*SCALE , 60 , HEIGHT/2 -i*SCALE) ;
-    }
-    /*double dt = 0.016 ; // temps entre points
-
-    for (int i = 0; i <= (WIDTH - 100) *2 ; i++) {
-        double t = i * dt;
-        if (fabs(fmod(t, 1.0)) < dt) {
-            char buffer[10];
-            sprintf(buffer, "%d", (int)(t)); // affichage en secondes
-
-            SDL_Surface *graduation = TTF_RenderText_Solid(font, buffer, b);
-            SDL_Texture *texture = SDL_CreateTextureFromSurface(renderer, graduation);
-
-            int x = 50 + i *0.5 ;
-
-            SDL_Rect rect = {x - 10, HEIGHT / 2 + 10, 30, 15};
-
-            SDL_RenderCopy(renderer, texture, NULL, &rect);
-            SDL_RenderDrawLine(renderer,x, HEIGHT / 2 - 5, x, HEIGHT / 2 + 5);
-
-            SDL_FreeSurface(graduation);
-            SDL_DestroyTexture(texture);
-        }
-    }
-    */
 
     int N = (int)(temps / 0.016);
     double *x = malloc(N * sizeof(double));
     double *y = malloc(N * sizeof(double));
-    double t=0 ;
     double zoomX = 2;
     double zoomY = SCALE;
-    double last_adc_time = 0;
-    double dt_adc =0.001 ;
-    double  val =0  ;
-    double now = SDL_GetTicks() / 1000.0;
 
 
     for (int i =0 ; i<N ; i++) {
         x[i]= i * 16* pow(10 , -3) ;
     }
+    int paused = 0;
     for (int j =0 ; j<N ; j++) {
-            SDL_Event event;
-            while (SDL_PollEvent(&event)) {
-                if (event.type == SDL_QUIT) {
-                    j=N;
-                }
+            if (handle_events(&paused, &zoomX, &zoomY)) {
+                j = N;
+            }
+            if (paused && j < N) {
+                j--;
+                SDL_Delay(16);
+                continue;
             }
         /*while (now - last_adc_time >= dt_adc) {
             double raw = 6*sin(t) + (rand()%6)- (rand()%6);
@@ -101,19 +161,20 @@ int main2( int temps ) {
 
         y[j]= (double)lecture_liaison_serie()*3.3/4095 ;
 
+            draw_background(renderer, font, zoomX, zoomY);
+            
             SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
-            if (j==0) {
-                SDL_RenderDrawLine(renderer ,50 + j * 2 -2 , HEIGHT / 2 - (int)(y[j] * SCALE)  , 50 + j * 2 +2 , HEIGHT / 2 - (int)(y[j] * SCALE));
-                SDL_RenderDrawLine(renderer ,50 + j * 2  , HEIGHT / 2 - (int)(y[j] * SCALE) -2  , 50 + j * 2  , (HEIGHT / 2 - (int)(y[j] * SCALE))+2 );
-            }
-            else {
-                int x1 = 50 + j * zoomX;
-                int y1 = HEIGHT / 2 - (int)(y[j] * zoomY);
-
-                int x2 = 50 + (j - 1) *zoomX;
-                int y2 = HEIGHT / 2 - (int)(y[j - 1] * zoomY);
-
-                SDL_RenderDrawLine(renderer, x1, y1, x2, y2);
+            for (int k = 0; k <= j; k++) {
+                if (k == 0) {
+                    SDL_RenderDrawLine(renderer, 50 + k * zoomX - 2, HEIGHT / 2 - (int)(y[k] * zoomY), 50 + k * zoomX + 2, HEIGHT / 2 - (int)(y[k] * zoomY));
+                    SDL_RenderDrawLine(renderer, 50 + k * zoomX, HEIGHT / 2 - (int)(y[k] * zoomY) - 2, 50 + k * zoomX, HEIGHT / 2 - (int)(y[k] * zoomY) + 2);
+                } else {
+                    int x1 = 50 + k * zoomX;
+                    int y1 = HEIGHT / 2 - (int)(y[k] * zoomY);
+                    int x2 = 50 + (k - 1) * zoomX;
+                    int y2 = HEIGHT / 2 - (int)(y[k - 1] * zoomY);
+                    SDL_RenderDrawLine(renderer, x1, y1, x2, y2);
+                }
             }
             SDL_RenderPresent(renderer);
 

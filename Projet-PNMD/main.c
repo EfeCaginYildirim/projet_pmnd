@@ -79,6 +79,6 @@ void *affichage_pc(void *arg) {
 
 
 int main(int argc, char *argv[]) {
-    display() ;
+    display(); // display-2.c entry point
     return 0 ;
 }

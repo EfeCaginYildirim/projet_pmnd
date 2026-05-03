@@ -4,7 +4,7 @@ CC = cc
 CFLAGS = -std=c99 -Wall $(shell sdl2-config --cflags) -I/opt/homebrew/include
 LDFLAGS = $(shell sdl2-config --libs) -lSDL2_ttf -lm
 
-SRCS = main-2.c Traitement.c
+SRCS = main.c display-2.c serie-linux.c Traitement.c
 OBJS = $(SRCS:.c=.o)
 TARGET = untitled3
 

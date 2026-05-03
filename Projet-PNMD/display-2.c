@@ -71,7 +71,8 @@ int display() {
   int plotRight = WIDTH - 30;  // marge droite
 
   int running = 1;
-  init_liaison_serie ;
+  int paused = 0;
+  init_liaison_serie();
 
   while (running) {
     // ==============================================
@@ -81,6 +82,14 @@ int display() {
     while (SDL_PollEvent(&event)) {
       if (event.type == SDL_QUIT) {
         running = 0;
+      }
+      if (event.type == SDL_KEYDOWN) {
+        if (event.key.keysym.sym == SDLK_SPACE) {
+          paused = !paused;
+        }
+        if (event.key.keysym.sym == SDLK_s) {
+          running = 0;
+        }
       }
       // Zoom avec la molette de la souris
       if (event.type == SDL_MOUSEWHEEL) {
@@ -113,20 +122,22 @@ int display() {
     //    nouveaux points au buffer
     // ==============================================
 
-    for (int s = 0; s < samples_per_frame && num_points < MAX_POINTS; s++) {
-      // Signal brut : sinusoïde + bruit aléatoire
-      double noise = ((rand() % 100) - 50) / 50.0;  // bruit ±1
-     // double raw = 2.0 * sin(2.0 * M_PI * 0.5 * t) + noise * 0.3;
-      double raw = (double)lecture_liaison_serie()*3.3/4095 ;
+    if (!paused) {
+      for (int s = 0; s < samples_per_frame && num_points < MAX_POINTS; s++) {
+        // Signal brut : sinusoïde + bruit aléatoire
+        double noise = ((rand() % 100) - 50) / 50.0;  // bruit ±1
+       // double raw = 2.0 * sin(2.0 * M_PI * 0.5 * t) + noise * 0.3;
+        double raw = (double)lecture_liaison_serie()*3.3/4095 ;
 
-      // Filtrage par moyenne glissante
-      double filtered = moyenne_glissante(raw);
+        // Filtrage par moyenne glissante
+        double filtered = moyenne_glissante(raw);
 
-      times[num_points] = t;
-      filtered_values[num_points] = filtered;
-      num_points++;
+        times[num_points] = t;
+        filtered_values[num_points] = filtered;
+        num_points++;
 
-      t += sample_dt;
+        t += sample_dt;
+      }
     }
 
     // ==============================================
@@ -146,6 +157,32 @@ int display() {
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     SDL_RenderClear(renderer);
 
+    // --- Calculer un pas de graduation adapté au zoom ---
+    double y_step = 1.0;
+    if (zoomY < 20) y_step = 5.0;
+    else if (zoomY < 50) y_step = 2.0;
+    else if (zoomY > 300) y_step = 0.5;
+
+    double x_step = 1.0;
+    if (zoomX > 500) x_step = 0.5;
+    else if (zoomX > 200) x_step = 1.0;
+    else if (zoomX > 50) x_step = 2.0;
+    else x_step = 5.0;
+
+    // --- Grilles de fond ---
+    SDL_SetRenderDrawColor(renderer, 220, 220, 220, 255);
+    for (double v = -10; v <= 10; v += y_step) {
+      int py = originY - (int)(v * zoomY);
+      if (py < 10 || py > HEIGHT - 10) continue;
+      SDL_RenderDrawLine(renderer, originX, py, plotRight, py);
+    }
+    double first_t = ceil(view_start / x_step) * x_step;
+    for (double tv = first_t; tv <= view_start + visible_seconds; tv += x_step) {
+      int px = originX + (int)((tv - view_start) * zoomX);
+      if (px < originX || px > plotRight) continue;
+      SDL_RenderDrawLine(renderer, px, 10, px, HEIGHT - 10);
+    }
+
     // --- Axes ---
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     // Axe X (horizontal, au milieu)
@@ -153,15 +190,11 @@ int display() {
     // Axe Y (vertical, à gauche)
     SDL_RenderDrawLine(renderer, originX, 10, originX, HEIGHT - 10);
 
-    // --- Graduations Y (amplitude) ---
+    // --- Graduations Y et X ---
     if (font) {
       SDL_Color black = {0, 0, 0, 255};
-      // Calculer un pas de graduation adapté au zoom
-      double y_step = 1.0;
-      if (zoomY < 20) y_step = 5.0;
-      else if (zoomY < 50) y_step = 2.0;
-      else if (zoomY > 300) y_step = 0.5;
 
+      // Y
       for (double v = -10; v <= 10; v += y_step) {
         int py = originY - (int)(v * zoomY);
         if (py < 10 || py > HEIGHT - 10) continue;
@@ -171,7 +204,7 @@ int display() {
 
         // Texte
         char label[16];
-        snprintf(label, sizeof(label), "%.1f", v);
+        snprintf(label, sizeof(label), "%.1fV", v); // ajouté : V
         SDL_Surface *surf = TTF_RenderText_Solid(font, label, black);
         if (surf) {
           SDL_Texture *tex = SDL_CreateTextureFromSurface(renderer, surf);
@@ -182,17 +215,8 @@ int display() {
         }
       }
 
-      // --- Graduations X (temps en secondes) ---
-      // Pas adaptatif selon le zoom
-      double x_step = 1.0;
-      if (zoomX > 500) x_step = 0.5;
-      else if (zoomX > 200) x_step = 1.0;
-      else if (zoomX > 50) x_step = 2.0;
-      else x_step = 5.0;
-
-      // Premier temps arrondi au pas
-      double first_t = ceil(view_start / x_step) * x_step;
-      for (double tv = first_t; tv <= latest_time; tv += x_step) {
+      // X
+      for (double tv = first_t; tv <= view_start + visible_seconds; tv += x_step) {
         int px = originX + (int)((tv - view_start) * zoomX);
         if (px < originX || px > plotRight) continue;
 
