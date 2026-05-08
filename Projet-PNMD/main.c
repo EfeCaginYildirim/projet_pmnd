@@ -1,84 +1,51 @@
-
-
-
-
 #include <SDL2/SDL.h>
-#include <math.h>
-#include <stdio.h>
 #include <SDL2/SDL_ttf.h>
-#include "display.h"
-#include "Serie.h"
-#include "display-2.h"
-#include "serie-linux.h"
 #include <pthread.h>
-#include "time.h"
 #include <unistd.h>
+#include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
+#include <string.h>
+#include "serie-linux.h"
+#include "display-2.h"
 
-#define WIDTH 1920
-#define HEIGHT 1080
-#define N 500
-#define TAILLE_BUFFER 10024
+#define TAILLE_BUFFER 1000000  // ~1 million de samples → large marge pour avoir le temps de lire ou meme d'ecrire dans le csv
+#define SAMPLE_RATE_HZ 1000    // 1000 Hz = 1 ms entre chaque sample , depend de la vitesse du microcontroleur
+                               // À ajuster selon ta STM32 réelle
 
-pthread_mutex_t cadenas = PTHREAD_MUTEX_INITIALIZER; 
-pthread_cond_t beeper1  = PTHREAD_COND_INITIALIZER; // Pour réveiller la STM32
-pthread_cond_t beeper2  = PTHREAD_COND_INITIALIZER; // Pour réveiller le PC
+// ─────────────────────────────────────────────
+// Buffer circulaire SANS consommation
+// Le producteur écrit, le lecteur lit en absolu pour l'instant
+// ─────────────────────────────────────────────
+volatile int  g_buffer[TAILLE_BUFFER];
+volatile long g_write_index = 0;   // index absolu (ne revient jamais à 0)
 
-int buffer[TAILLE_BUFFER];
-int nb_elements = 0;
+pthread_mutex_t g_mutex = PTHREAD_MUTEX_INITIALIZER;
 
-// LE PRODUCTEUR (STM32) 
+double g_sample_rate = SAMPLE_RATE_HZ;  // modifiable à chaud si besoin
+
+// ─── Producteur : acquisition série ───
 void *acquisition_stm32(void *arg) {
-    int position_ecriture = 0;
-    init_liaison_serie() ;
-    
-    while(1) {
-        pthread_mutex_lock(&cadenas);
+    init_liaison_serie();
 
-        while (nb_elements == TAILLE_BUFFER) {
-            pthread_cond_wait(&beeper1, &cadenas);
-        }
+    while (1) {
+        int val = lecture_liaison_serie();
 
-        buffer[position_ecriture] = lecture_liaison_serie() ;
-        position_ecriture = (position_ecriture + 1) % TAILLE_BUFFER;
-        nb_elements++;
-        
-        pthread_cond_signal(&beeper2);
-        pthread_mutex_unlock(&cadenas);
-        
-        usleep(1); // 10 ms pourra être mucroseconde
+        pthread_mutex_lock(&g_mutex);
+        g_buffer[g_write_index % TAILLE_BUFFER] = val;
+        g_write_index++;
+        pthread_mutex_unlock(&g_mutex);
+
+        // Pas de usleep(1) — laisse la STM32 cadencer via la liaison série
+        // Si tu veux cadencer côté PC : usleep(1000000 / SAMPLE_RATE_HZ);
     }
     return NULL;
 }
-void *affichage_pc(void *arg) {
-    int position_lecture = 0;
-    int valeur_lue = 0;
-    
-    while(1) {
-        pthread_mutex_lock(&cadenas);
-
-        while (nb_elements == 0) {
-            pthread_cond_wait(&beeper2, &cadenas);
-        }
-
-        valeur_lue = buffer[position_lecture];
-        position_lecture = (position_lecture + 1) % TAILLE_BUFFER;
-        nb_elements--;
-        
-        pthread_cond_signal(&beeper1);
-        pthread_mutex_unlock(&cadenas);
-        
-        // Hors de la zone critique : on prend le temps d'afficher
-        printf("[SDL] Valeur lue : %d mV (Elements en attente : %d)\n", valeur_lue, nb_elements); // à remplacer par la fonction d'affichage ...
-        usleep(16000); // 16 ms (60 FPS)
-    }
-    return NULL;
-}
-
-
 
 int main(int argc, char *argv[]) {
-    display(); // display-2.c entry point
-    return 0 ;
+    pthread_t thread_acq;
+    pthread_create(&thread_acq, NULL, acquisition_stm32, NULL);
+    pthread_detach(thread_acq);
+
+    display();   // boucle principale SDL dans display-2.c
+    return 0;
 }

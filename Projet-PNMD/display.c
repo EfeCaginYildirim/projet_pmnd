@@ -137,6 +137,7 @@ int main2( int temps ) {
     double *y = malloc(N * sizeof(double));
     double zoomX = 2;
     double zoomY = SCALE;
+    double t = 0 ;
 
 
     for (int i =0 ; i<N ; i++) {
