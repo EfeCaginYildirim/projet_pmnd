@@ -3,113 +3,93 @@
 #include <pthread.h>
 #include <stdlib.h>
 #include "Serie.h"
-#include "display-2.h" //  On importe le Musicien Peintre !
+#include "display-2.h"
 
-// Attention : Doit être la même taille que dans display2.c (j'ai mis 10024)
-#define TAILLE_BUFFER 10024
-
-// ====================================================================
-// LE COFFRE-FORT (Variables globales partagées)
-// ====================================================================
-pthread_mutex_t cadenas = PTHREAD_MUTEX_INITIALIZER; 
-pthread_cond_t beeper1  = PTHREAD_COND_INITIALIZER; 
-// Plus besoin du beeper2 ! L'écran graphique ne s'endort jamais.
-
-int buffer[TAILLE_BUFFER];
-int nb_elements = 0;
-int position_ecriture = 0; // <-- Sorti des fonctions !
-int position_lecture = 0;  // <-- Sorti des fonctions !
-
-
-int programme_en_cours = 1; // Le flag global
+#define TAILLE_BUFFER 1000000 // 1 million pour être large
 
 // ====================================================================
-// LE PRODUCTEUR (STM32)
+// LE COFFRE-FORT (Variables globales)
+// ====================================================================
+pthread_mutex_t g_mutex = PTHREAD_MUTEX_INITIALIZER; 
+
+int  g_buffer[TAILLE_BUFFER];
+long g_write_index = 0;   // L'index ABSOLU (il ne revient jamais à 0)
+int  g_running = 1;
+
+double g_sample_rate = 1000.0;       // Fréquence en Hz
+
+// ====================================================================
+// THREAD 1 : L'ACQUISITION (Priorité : Vitesse)
 // ====================================================================
 void *acquisition_stm32(void *arg) {
-    
-    while(programme_en_cours) {
-        // On lit le port USB (le tuyau)
+    while(g_running) {
         int valeur = lire_valeur_serie();
-        printf("valeur_lue par stm32 : %d\n",valeur);
 
-        // Si pas de donnée (-1), on attend une microseconde et on recommence
-        // Mais il faudra changer le temps  quand on va peut-^tre enlever la  pause niveau microcontrolleur !
-        if (valeur == -1) {
-            usleep(1000);
-            continue;
+        if (valeur != -1) {
+            pthread_mutex_lock(&g_mutex);
+            // On utilise le modulo uniquement au moment d'écrire dans le tableau
+            g_buffer[g_write_index % TAILLE_BUFFER] = valeur;
+            g_write_index++; 
+            pthread_mutex_unlock(&g_mutex);
+        } else {
+            usleep(100); // Petit repos si rien sur l'USB
         }
-
-        // On a une donnée ! On verrouille le cadenas.
-        pthread_mutex_lock(&cadenas);
-
-        // Si le buffer est plein, on s'endort en attendant que la SDL fasse de la place
-        while (nb_elements == TAILLE_BUFFER) {
-            pthread_cond_wait(&beeper1, &cadenas);
-        }
-
-        // On écrit dans le buffer
-        buffer[position_ecriture] = valeur;
-        position_ecriture = (position_ecriture + 1) % TAILLE_BUFFER;
-        nb_elements++;
-        
-        // On rend les clés du cadenas
-        pthread_mutex_unlock(&cadenas);
-        
-        // La cadence est gérée par la vitesse de la STM32
     }
     return NULL;
 }
-/*
-//TEST SIMPLE DE FONCTIONS
-void *acquisition_stm32(void *arg) {
-    int i = 0;
-    while(programme_en_cours) {
-        pthread_mutex_lock(&cadenas);
-        if (nb_elements < TAILLE_BUFFER) {
-            // ON SIMULE UNE SYNCHRO PARFAITE (Sinusoïde 12 bits)
-            buffer[position_ecriture] = 2048 + (int)(1000.0 * sin(i++ * 0.1));
-            position_ecriture = (position_ecriture + 1) % TAILLE_BUFFER;
-            nb_elements++;
-        }
-        pthread_mutex_unlock(&cadenas);
-        usleep(5000); // 200 Hz
-    }
-    return NULL;
-}
-*/
+
 // ====================================================================
-// PROGRAMME PRINCIPAL (Le Chef d'Orchestre)
+// THREAD 2 : LE LOGGER CSV (Priorité : Sécurité des données)
+// ====================================================================
+void *thread_csv(void *arg) {
+    FILE *f = fopen("mesures_energie.csv", "w");
+    if (!f) return NULL;
+    fprintf(f, "Index;Valeur\n");
+
+    long csv_index = 0; // Mon index personnel (où j'en suis dans l'écriture)
+
+    while(g_running) {
+        // On vérifie si l'acquisition a pris de l'avance
+        if (csv_index < g_write_index) {
+            
+            // On récupère la valeur (on n'a même pas besoin de mutex ici 
+            // car l'acquisition n'écrit jamais là où on lit !)
+            int val = g_buffer[csv_index % TAILLE_BUFFER];
+            
+            fprintf(f, "%ld;%d\n", csv_index, val);
+            csv_index++;
+
+            // On vide le cache disque toutes les 1000 lignes
+            if (csv_index % 1000 == 0) fflush(f);
+        } else {
+            usleep(10000); // On attend 10ms si on a rattrapé l'acquisition
+        }
+    }
+    fclose(f);
+    return NULL;
+}
+
+// ====================================================================
+// PROGRAMME PRINCIPAL
 // ====================================================================
 int main() {
-    pthread_t thread_stm32, thread_pc;
+    pthread_t th_acq, th_csv, th_display;
 
-    printf("=== Lancement de l'Oscilloscope Multithread ===\n");
-
-    // 1. Initialisation : ouverture du port série 
-    if (init_liaison_serie() != 0) {
-        printf("Erreur : Impossible d'ouvrir le port USB.\n");
-        return 1;
-    }
-
-    // ---> LE DÉTAIL MAGIQUE EST ICI <---
-    printf("Réveil de la STM32 (Envoi de la commande 'c')...\n");
+    if (init_liaison_serie() != 0) return 1;
     envoyer_commande_serie('c');
-    usleep(100000); // On attend 0.1s pour laisser le temps à la STM32 de démarrer
 
-    // 2. Lancement des deux cœurs de l'application
-    pthread_create(&thread_stm32, NULL, acquisition_stm32, NULL);
+    // On lance les 3 ouvriers
+    pthread_create(&th_acq, NULL, acquisition_stm32, NULL);
+    pthread_create(&th_csv, NULL, thread_csv, NULL);
     
-    // NOUVEAU : On lance la fonction qui est rangée dans display2.c !
-    pthread_create(&thread_pc, NULL, affichage_pc, NULL);
+    // Pour l'affichage, on peut soit créer un thread, soit l'appeler en direct
+    // Pour l'instant la boucle display() de Enzo , donc on l'appelle à la fin , il suffira si on veut après de le mettre en declaration thhread 
+    display(); 
 
-    // 3. Ils tournent à l'infini, on attend
-    pthread_join(thread_stm32, NULL);
-    pthread_join(thread_pc, NULL); // Finit quand tu fermes la fenêtre SDL
+    g_running = 0;
+    pthread_join(th_acq, NULL);
+    pthread_join(th_csv, NULL);
 
-    // 4. Nettoyage final
     fermer_liaison_serie();
-    printf("Programme terminé proprement.\n");
-
     return 0;
 }
