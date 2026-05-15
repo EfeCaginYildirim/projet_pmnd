@@ -1,0 +1,373 @@
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "display-2.h"
+#include "Traitement.h"
+#include "pthread.h"
+
+// Références vers le buffer partagé défini dans main.c
+extern volatile int  g_buffer[];
+extern volatile long g_write_index;
+extern pthread_mutex_t g_mutex;
+extern double g_sample_rate;
+
+#define TAILLE_BUFFER 1000000
+
+#define WIDTH  1280
+#define HEIGHT  720
+#define NDIV_X   10   // divisions horizontales
+#define NDIV_Y    8   // divisions verticales
+
+// Bases de temps disponibles (secondes par division)
+static const double TIME_BASES[] = {
+    0.000001,  // 1 µs/div
+    0.000002,  // 2 µs/div
+    0.000005,  // 5 µs/div
+    0.000010,  // 10 µs/div
+    0.000020,
+    0.000050,
+    0.000100,  // 100 µs/div
+    0.000200,
+    0.000500,
+    0.001000,  // 1 ms/div
+    0.002000,
+    0.005000,
+    0.010000,  // 10 ms/div
+    0.020000,
+    0.050000,
+    0.100000,  // 100 ms/div
+    0.200000,
+    0.500000,
+    1.000000,  // 1 s/div
+    2.000000,
+    5.000000,
+};
+#define N_TIME_BASES (int)(sizeof(TIME_BASES) / sizeof(TIME_BASES[0]))
+
+// Échelles Y disponibles (Volts par division)
+static const double VOLT_SCALES[] = {
+    0.01, 0.02, 0.05,
+    0.1,  0.2,  0.5,
+    1.0,  2.0,  5.0
+};
+#define N_VOLT_SCALES (int)(sizeof(VOLT_SCALES) / sizeof(VOLT_SCALES[0]))
+
+// Conversion ADC → Volts (STM32 12 bits, 3.3V)
+static inline double adc_to_volts(int raw) { // inline pour ne pas faire d'appel de fonction a chaque fois
+    return raw * 3.3 / 4095.0;
+}
+
+// Formate une durée lisiblement : "2 ms/div", "500 µs/div"…
+// transforme la valeurs pour qu'elle soit plus lisible, fais la conversion en s , ms et µs
+static void format_timebase(char *out, size_t sz, double secs_per_div) {
+    if (secs_per_div >= 1.0)
+        snprintf(out, sz, "%.0f s/div", secs_per_div);
+    else if (secs_per_div >= 0.001)
+        snprintf(out, sz, "%.0f ms/div", secs_per_div * 1000.0);
+    else
+        snprintf(out, sz, "%.0f µs/div", secs_per_div * 1e6);
+}
+
+int display() {
+    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
+        printf("Erreur SDL_Init : %s\n", SDL_GetError());
+        return 1;
+    }
+    TTF_Init();
+
+#ifdef __APPLE__
+    TTF_Font *font = TTF_OpenFont("/System/Library/Fonts/Helvetica.ttc", 11);
+#else
+    TTF_Font *font = TTF_OpenFont("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 11);
+#endif
+    if (!font)
+        printf("Avertissement TTF_OpenFont: %s\n", TTF_GetError());
+
+    SDL_Window *window = SDL_CreateWindow(
+        "Oscilloscope numérique (scroll = base de temps, Shift+scroll = Volts/div)",
+        SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+        WIDTH, HEIGHT, 0);
+    SDL_Renderer *renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+
+    // ── Zone de tracé ──────────────────────────────────────────
+    int ox = 80;                    // origine X (marge gauche)
+    int oy = HEIGHT / 2;            // origine Y (milieu écran)
+    int plot_w = WIDTH - ox - 40;   // largeur utile
+    int plot_h = HEIGHT - 80;       // hauteur utile
+    int plot_top = oy - plot_h / 2;
+
+    // ── Paramètres oscilloscope ────────────────────────────────
+    int tb_index = 9;               // base de temps initiale : 1 ms/div
+    int vs_index = 6;               // échelle Y initiale     : 1 V/div    les valeurs sont choisis dans les 2 tableau definit au dessus
+    int paused   = 0;
+
+    // Snapshot local (copié hors mutex pour le rendu)
+    int *snap = malloc(sizeof(int) * TAILLE_BUFFER);              // au plus 1 pixel = 1 sample affiché
+    int   snap_count = 0;                                         // on cree un deuxieme buffer qui contiendra uniquement les données a affiché
+    long  snap_write_index = 0;                                   //la ou nous somme dans le buffer de copie
+
+    int running = 1;
+
+    while (running) {
+
+        //  ÉVÉNEMENTS SDL
+        SDL_Event ev;
+        while (SDL_PollEvent(&ev)) {
+            if (ev.type == SDL_QUIT) running = 0;
+
+            if (ev.type == SDL_KEYDOWN) {
+                if (ev.key.keysym.sym == SDLK_SPACE) paused = !paused;
+                if (ev.key.keysym.sym == SDLK_s)     running = 0;
+                // Flèches gauche/droite : base de temps
+                if (ev.key.keysym.sym == SDLK_LEFT) {
+                    if (tb_index > 0) 
+                      tb_index--;                                                   // augmenter ou diminuer tb(time base ) et vs(volt scale), permet de changer la base de temps
+                }
+                if (ev.key.keysym.sym == SDLK_RIGHT) {
+                    if (tb_index < N_TIME_BASES - 1) 
+                      tb_index++;
+                }
+                // Flèches haut/bas : échelle Y
+                if (ev.key.keysym.sym == SDLK_UP) {
+                    if (vs_index > 0) 
+                      vs_index--;
+                }
+                if (ev.key.keysym.sym == SDLK_DOWN) {
+                    if (vs_index < N_VOLT_SCALES - 1) 
+                      vs_index++;
+                }
+            }
+
+            if (ev.type == SDL_MOUSEWHEEL) {                                         //evenement SDL pour le changement de la base de temps
+                if (SDL_GetModState() & KMOD_SHIFT) {
+                    // Shift + molette → échelle Y
+                    if (ev.wheel.y > 0 && vs_index > 0)               
+                      vs_index--;
+                    if (ev.wheel.y < 0 && vs_index < N_VOLT_SCALES-1) 
+                      vs_index++;
+                } else {
+                    // Molette seule → base de temps
+                    if (ev.wheel.y > 0 && tb_index > 0)               
+                      tb_index--;
+                    if (ev.wheel.y < 0 && tb_index < N_TIME_BASES-1)  
+                      tb_index++;
+                }
+            }
+        }
+
+        // 2. SNAPSHOT DU BUFFER (copie du buffer partagé)
+        // On calcule combien de samples correspondent à l'écran entier
+        double secs_per_div   = TIME_BASES[tb_index];           // base de temps definit plus haut
+        double total_secs     = secs_per_div * NDIV_X;          // durée totale visible , nombre de division horizontale * la base de temps
+        int    samples_needed = (int)(total_secs * g_sample_rate); //definit le nombre de valeur dont on va avoir besoin
+        if (samples_needed < 2)        
+          samples_needed = 2;
+        if (samples_needed > TAILLE_BUFFER) 
+          samples_needed = TAILLE_BUFFER;
+
+        if (!paused) {
+            pthread_mutex_lock(&g_mutex);                      // permet de proteger les données le temps de la capture
+            long wi = g_write_index;                          // la ou nous somme actuellement dans l'acquisition
+            // Copie des `samples_needed` derniers samples
+            snap_count = 0;
+            for (int i = 0; i < samples_needed; i++) {
+                long idx = wi - samples_needed + i;           // on part de l'etat actuelle et on prends les valeurs dont en besoin derriere
+                if (idx < 0) {
+                    snap[snap_count] = 0;
+                    snap_count++;
+                } else {
+                    snap[snap_count] = g_buffer[idx % TAILLE_BUFFER]; // buffer circulaire oblige pour retourner au debut en cas de besoin
+                    snap_count++ ;
+                }
+            }
+            snap_write_index = wi;                                   // permet de savoir a quelle moment a ete pris la snapshot car le buffer initiale continue
+            pthread_mutex_unlock(&g_mutex);
+        }
+
+        //  3. RENDU 
+        SDL_SetRenderDrawColor(renderer, 20, 20, 20, 255);   // couleur de fond gris
+        SDL_RenderClear(renderer);
+
+        double volts_per_div  = VOLT_SCALES[vs_index];            // parametre de la fenetre d'affichage
+        double pixels_per_div = (double)plot_h / NDIV_Y;          // nombre de pixel par division
+        double pixels_per_volt = pixels_per_div / volts_per_div;  //
+
+        //  Grille 
+        SDL_SetRenderDrawColor(renderer, 50, 50, 50, 255);      // grille vertical
+        for (int d = 0; d <= NDIV_X; d++) {
+            int px = ox + d * plot_w / NDIV_X;
+            SDL_RenderDrawLine(renderer, px, plot_top, px, plot_top + plot_h);
+        }
+        for (int d = 0; d <= NDIV_Y; d++) {                     // grille horizontale
+            int py = plot_top + d * plot_h / NDIV_Y;
+            SDL_RenderDrawLine(renderer, ox, py, ox + plot_w, py);
+        }
+
+        //  Axes principaux 
+        SDL_SetRenderDrawColor(renderer, 100, 100, 100, 255);
+        SDL_RenderDrawLine(renderer, ox, oy, ox + plot_w, oy);   // axe 0V
+        SDL_RenderDrawLine(renderer, ox, plot_top, ox, plot_top + plot_h);
+
+        // Graduations + labels 
+        if (font) {
+            SDL_Color blanc = {200, 200, 200, 255};
+            SDL_Color rouge = {220, 80, 80, 255};
+
+            // Y
+            for (int d = -NDIV_Y / 2; d <= NDIV_Y / 2; d++) {
+                int py = oy - (int)(d * pixels_per_div);
+                SDL_SetRenderDrawColor(renderer, 100, 100, 100, 255);
+                SDL_RenderDrawLine(renderer, ox - 4, py, ox + 4, py);
+                char lbl[16];                                                  // numero de la graduation
+                snprintf(lbl, sizeof(lbl), "%.2fV", d * volts_per_div);
+                SDL_Surface *s = TTF_RenderText_Solid(font, lbl, blanc);      //crée la surface pour le numero de la graduation
+                if (s) {
+                    SDL_Texture *t = SDL_CreateTextureFromSurface(renderer, s);
+                    SDL_Rect r = {ox - 58, py - 7, 52, 14};
+                    SDL_RenderCopy(renderer, t, NULL, &r);
+                    SDL_DestroyTexture(t);
+                    SDL_FreeSurface(s);
+                }
+            }
+
+            // X (divisions temps)
+            for (int d = 0; d <= NDIV_X; d++) {
+                int px = ox + d * plot_w / NDIV_X;
+                double t_val = d * secs_per_div;                            // affiche des valeurs dans les bonnes unité
+                char lbl[16];
+                if (t_val >= 1.0)        
+                  snprintf(lbl, sizeof(lbl), "%.1fs",  t_val);
+                else if (t_val >= 0.001) 
+                  snprintf(lbl, sizeof(lbl), "%.1fms", t_val * 1000.0);
+                else                     
+                  snprintf(lbl, sizeof(lbl), "%.0fµs", t_val * 1e6);
+                SDL_Surface *s = TTF_RenderText_Solid(font, lbl, blanc);
+                if (s) {
+                    SDL_Texture *t = SDL_CreateTextureFromSurface(renderer, s);
+                    SDL_Rect r = {px - 15, plot_top + plot_h + 5, 40, 14};
+                    SDL_RenderCopy(renderer, t, NULL, &r);
+                    SDL_DestroyTexture(t);
+                    SDL_FreeSurface(s);
+                }
+            }
+
+            // Information sur les bases  
+            char tb_str[32], vs_str[32];
+            format_timebase(tb_str, sizeof(tb_str), secs_per_div);
+            snprintf(vs_str, sizeof(vs_str), "%.2f V/div", volts_per_div);
+
+            // Base de temps
+            SDL_Surface *s1 = TTF_RenderText_Solid(font, tb_str, rouge);
+            if (s1) {
+                SDL_Texture *t1 = SDL_CreateTextureFromSurface(renderer, s1);
+                SDL_Rect r1 = {ox + 10, 8, 130, 16};
+                SDL_RenderCopy(renderer, t1, NULL, &r1);
+                SDL_DestroyTexture(t1);
+                SDL_FreeSurface(s1);
+            }
+            // Échelle Y
+            SDL_Surface *s2 = TTF_RenderText_Solid(font, vs_str, rouge);
+            if (s2) {
+                SDL_Texture *t2 = SDL_CreateTextureFromSurface(renderer, s2);
+                SDL_Rect r2 = {ox + 160, 8, 100, 16};
+                SDL_RenderCopy(renderer, t2, NULL, &r2);
+                SDL_DestroyTexture(t2);
+                SDL_FreeSurface(s2);
+            }
+            // PAUSE
+            if (paused) {
+                SDL_Color yellow = {255, 200, 0, 255};
+                SDL_Surface *sp = TTF_RenderText_Solid(font, "[ PAUSE ]", yellow);
+                if (sp) {
+                    SDL_Texture *tp = SDL_CreateTextureFromSurface(renderer, sp);
+                    SDL_Rect rp = {WIDTH / 2 - 30, 8, 80, 16};
+                    SDL_RenderCopy(renderer, tp, NULL, &rp);
+                    SDL_DestroyTexture(tp);
+                    SDL_FreeSurface(sp);
+                }
+            }
+            // Samples affichés   en cas de pause permet de savoir ou on est
+            char info[48];
+            snprintf(info, sizeof(info), "%d samples | SR: %.0f Hz",
+                     snap_count, g_sample_rate);
+            SDL_Surface *si = TTF_RenderText_Solid(font, info, blanc);
+            if (si) {
+                SDL_Texture *ti = SDL_CreateTextureFromSurface(renderer, si);
+                SDL_Rect ri = {WIDTH - 260, 8, 240, 16};
+                SDL_RenderCopy(renderer, ti, NULL, &ri);
+                SDL_DestroyTexture(ti);
+                SDL_FreeSurface(si);
+            }
+        }
+
+        // ── Tracé du signal ──────────────────────────────────────
+        // On mappe snap_count samples sur plot_w pixels
+        SDL_SetRenderDrawColor(renderer, 50, 220, 50, 255);  // vert oscilloscope
+
+        if (snap_count >= 2) {
+            for (int px = 0; px < plot_w - 1; px++) {
+                // Index dans snap proportionnel à px        on prends la partie entiere pour avoir l'index dans le buffer de la snapshot
+                int i1 = (int)((double) px      / (plot_w - 1) * (snap_count - 1));       // pour l'instant on va prendre des point a intervalle regulier proportionnellement
+                int i2 = (int)((double)(px + 1) / (plot_w - 1) * (snap_count - 1));       // on pourra plus tard changer la methode d'approche
+                if (i2 >= snap_count) 
+                  i2 = snap_count - 1;
+
+                double v1 = adc_to_volts(snap[i1]);
+                double v2 = adc_to_volts(snap[i2]);
+
+                int y1 = oy - (int)(v1 * pixels_per_volt);    // conversions des valeurs en position sur la fenetre SDL
+                int y2 = oy - (int)(v2 * pixels_per_volt);
+
+                // limite dans la zone de tracé
+                if (y1 < plot_top) y1 = plot_top;
+                if (y1 > plot_top + plot_h) y1 = plot_top + plot_h;
+                if (y2 < plot_top) y2 = plot_top;
+                if (y2 > plot_top + plot_h) y2 = plot_top + plot_h;
+
+                SDL_RenderDrawLine(renderer,                  // on incremente simple px pour le tracer comme on a deja definit le nombre de pixel a affiché
+                    ox + px,     y1,                            
+                    ox + px + 1, y2);
+            }
+        }
+
+        // Curseur de souris
+        int mx, my;
+        SDL_GetMouseState(&mx, &my);
+        SDL_SetRenderDrawColor(renderer, 100, 100, 100, 255);
+        SDL_RenderDrawLine(renderer, ox, my, ox + plot_w, my);             
+        SDL_RenderDrawLine(renderer, mx, plot_top, mx, plot_top + plot_h);
+
+        if (font && mx >= ox && mx <= ox + plot_w) {
+            double cur_t = (double)(mx - ox) / plot_w * total_secs;     // valeur des curseurs (conversion)
+            double cur_v = (double)(oy - my) / pixels_per_volt;
+            char coord[64];
+            if (cur_t >= 0.001)
+                snprintf(coord, sizeof(coord), "t=%.2fms  v=%.3fV",
+                         cur_t * 1000.0, cur_v);
+            else
+                snprintf(coord, sizeof(coord), "t=%.1fµs  v=%.3fV",
+                         cur_t * 1e6, cur_v);
+            SDL_Color gris = {200, 200, 200, 255};
+            SDL_Surface *cs = TTF_RenderText_Solid(font, coord, gris);
+            if (cs) {
+                SDL_Texture *ct = SDL_CreateTextureFromSurface(renderer, cs);
+                SDL_Rect cr = {mx + 12, my - 18, 170, 14};
+                SDL_RenderCopy(renderer, ct, NULL, &cr);
+                SDL_DestroyTexture(ct);
+                SDL_FreeSurface(cs);
+            }
+        }
+
+        SDL_RenderPresent(renderer);
+        SDL_Delay(16);  // ~60 FPS
+    }
+    free(snap);
+    SDL_DestroyRenderer(renderer);
+    SDL_DestroyWindow(window);
+    TTF_Quit();
+    SDL_Quit();
+    return 0;
+}
