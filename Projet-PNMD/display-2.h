@@ -4,5 +4,7 @@
 
 #ifndef UNTITLED3_DISPLAY_2_H
 #define UNTITLED3_DISPLAY_2_H
-int display(); // fonction void * pour pouvoir appeler dans les threads 
+
+int display();
+
 #endif //UNTITLED3_DISPLAY_2_H

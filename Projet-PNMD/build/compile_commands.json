@@ -1,0 +1,38 @@
+[
+{
+  "directory": "/home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/build",
+  "command": "/usr/bin/gcc  -isystem /usr/include/SDL2 -g -std=gnu99 -o CMakeFiles/Projet-PMND.dir/main.c.o -c /home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/main.c",
+  "file": "/home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/main.c",
+  "output": "CMakeFiles/Projet-PMND.dir/main.c.o"
+},
+{
+  "directory": "/home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/build",
+  "command": "/usr/bin/gcc  -isystem /usr/include/SDL2 -g -std=gnu99 -o CMakeFiles/Projet-PMND.dir/display.c.o -c /home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/display.c",
+  "file": "/home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/display.c",
+  "output": "CMakeFiles/Projet-PMND.dir/display.c.o"
+},
+{
+  "directory": "/home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/build",
+  "command": "/usr/bin/gcc  -isystem /usr/include/SDL2 -g -std=gnu99 -o CMakeFiles/Projet-PMND.dir/Traitement.c.o -c /home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/Traitement.c",
+  "file": "/home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/Traitement.c",
+  "output": "CMakeFiles/Projet-PMND.dir/Traitement.c.o"
+},
+{
+  "directory": "/home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/build",
+  "command": "/usr/bin/gcc  -isystem /usr/include/SDL2 -g -std=gnu99 -o CMakeFiles/Projet-PMND.dir/Serie.c.o -c /home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/Serie.c",
+  "file": "/home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/Serie.c",
+  "output": "CMakeFiles/Projet-PMND.dir/Serie.c.o"
+},
+{
+  "directory": "/home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/build",
+  "command": "/usr/bin/gcc  -isystem /usr/include/SDL2 -g -std=gnu99 -o CMakeFiles/Projet-PMND.dir/display-2.c.o -c /home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/display-2.c",
+  "file": "/home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/display-2.c",
+  "output": "CMakeFiles/Projet-PMND.dir/display-2.c.o"
+},
+{
+  "directory": "/home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/build",
+  "command": "/usr/bin/gcc  -isystem /usr/include/SDL2 -g -std=gnu99 -o CMakeFiles/Projet-PMND.dir/serie-linux.c.o -c /home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/serie-linux.c",
+  "file": "/home/anifrani/Documents/Projet/pmnd_mesure_energie/Projet-PNMD/serie-linux.c",
+  "output": "CMakeFiles/Projet-PMND.dir/serie-linux.c.o"
+}
+]
