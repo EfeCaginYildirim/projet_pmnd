@@ -64,23 +64,54 @@ void envoyer_commande_serie(char cmd) {
 }
 
 // =========================================================================
-// ========================= VERSION LINUX =================================
+// ===================== VERSION LINUX / macOS =============================
 // =========================================================================
-#elif defined(__linux__)
+#elif defined(__linux__) || defined(__APPLE__)
 
 #include <fcntl.h>
 #include <termios.h>
 #include <unistd.h>
+#include <dirent.h>
+#include <math.h>
 
-static int fd_serial; // L'équivalent du "HANDLE" sous Linux
+static int  fd_serial   = -1;  // L'équivalent du "HANDLE"
+static int  fake_mode   = 0;   // 1 = mode DÉMO (pas de STM32, sinusoïde générée)
+static long fake_count  = 0;   // compteur pour la sinusoïde
+
+#ifdef __APPLE__
+// Cherche /dev/tty.usbmodem* (nom variable selon le port USB)
+static int trouver_port_mac(char *out, size_t sz) {
+    DIR *d = opendir("/dev");
+    if (!d) return -1;
+    struct dirent *e;
+    int found = -1;
+    while ((e = readdir(d))) {
+        if (strncmp(e->d_name, "tty.usbmodem", 12) == 0) {
+            snprintf(out, sz, "/dev/%s", e->d_name);
+            found = 0;
+            break;
+        }
+    }
+    closedir(d);
+    return found;
+}
+#endif
 
 int init_liaison_serie() {
-    // Sous Linux, l'USB s'appelle souvent ttyACM0 ou ttyUSB0
-    fd_serial = open("/dev/ttyACM0", O_RDWR | O_NOCTTY | O_SYNC);
-    
+    char port[64];
+#ifdef __APPLE__
+    if (trouver_port_mac(port, sizeof(port)) != 0)
+        snprintf(port, sizeof(port), "/dev/tty.usbmodem"); // n'existera pas → bascule en mode démo
+#else
+    snprintf(port, sizeof(port), "/dev/ttyACM0");
+#endif
+
+    fd_serial = open(port, O_RDWR | O_NOCTTY | O_SYNC);
+
     if (fd_serial < 0) {
-        printf("Erreur ouverture /dev/ttyACM0 (Verifie avec 'dmesg' le nom exact !)\n");
-        return -1;
+        printf("Port serie indisponible (%s) — MODE DEMO active (sinusoide 50 Hz).\n", port);
+        fake_mode = 1;
+        return 0; // on continue en mode démo, l'UI s'ouvre quand même
     }
 
     struct termios tty;
@@ -102,24 +133,36 @@ int init_liaison_serie() {
     tty.c_cflag &= ~CRTSCTS;
 
     tcsetattr(fd_serial, TCSANOW, &tty);
-    printf("Port /dev/ttyACM0 ouvert (Linux) !\n");
+    printf("Port %s ouvert !\n", port);
     return 0;
 }
 
 void fermer_liaison_serie() {
-    close(fd_serial);
+    if (!fake_mode && fd_serial >= 0) close(fd_serial);
 }
 
 void envoyer_commande_serie(char cmd) {
-    // La fonction write de Linux prend le fichier, l'adresse de la lettre, et la taille (1 octet)
+    if (fake_mode) return;
     write(fd_serial, &cmd, 1);
 }
 
 int lire_valeur_serie() {
+    if (fake_mode) {
+        // Sinusoide 50 Hz, centree a 1.65V, amplitude 1.4V, echantillonnage ~1 kHz
+        double t = fake_count * 0.001;
+        double v = 1.65 + 1.4 * sin(2.0 * M_PI * 50.0 * t);
+        int raw = (int)(v * 4095.0 / 3.3);
+        if (raw < 0) raw = 0;
+        if (raw > 4095) raw = 4095;
+        fake_count++;
+        usleep(1000); // ~1 kHz
+        return raw;
+    }
+
     char buffer[32];
     int i = 0;
     char c;
-    
+
     // On lit 1 par 1 jusqu'à trouver la fin de la ligne ('\n')
     while (read(fd_serial, &c, 1) > 0) {
         if (c == '\n') break;           // Fin du mot !
@@ -128,13 +171,13 @@ int lire_valeur_serie() {
             i++;
         }
     }
-    
+
     // Si on a bien lu un truc, on le convertit en nombre
     if (i > 0) {
         buffer[i] = '\0'; // On ferme la chaîne de caractères
         return atoi(buffer);
     }
-    
+
     return -1; // Rien reçu
 }
 

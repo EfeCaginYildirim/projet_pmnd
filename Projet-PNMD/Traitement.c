@@ -1,14 +1,8 @@
 //
-// Created by enzoa on 30/03/2026.
+// Créé par enzoa le 30/03/2026.
 //
 
 #include "Traitement.h"
-//#include "display.h"
-#include <SDL2/SDL.h>
-#include <SDL2/SDL_ttf.h>
-#include <math.h>
-#include <stdio.h>
-#include <time.h>
 
 #define VALEUR 50
 

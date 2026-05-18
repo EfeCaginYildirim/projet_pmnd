@@ -1,5 +1,5 @@
-#include <SDL2/SDL.h>
-#include <SDL2/SDL_ttf.h>
+#include <SDL.h>
+#include <SDL_ttf.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -78,6 +78,9 @@ int display() {
     }
     TTF_Init();
 
+    // Filtrage linéaire pour les textures (textes plus nets en upscaling)
+    SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1");
+
 #ifdef __APPLE__
     TTF_Font *font = TTF_OpenFont("/System/Library/Fonts/Helvetica.ttc", 11);
 #else
@@ -89,8 +92,10 @@ int display() {
     SDL_Window *window = SDL_CreateWindow(
         "Oscilloscope numérique (scroll = base de temps, Shift+scroll = Volts/div)",
         SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
-        WIDTH, HEIGHT, 0);
+        WIDTH, HEIGHT, SDL_WINDOW_ALLOW_HIGHDPI);
     SDL_Renderer *renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+    // Garde les coordonnées logiques 1280×720 même sur écran Retina (rendu net en pixels physiques)
+    SDL_RenderSetLogicalSize(renderer, WIDTH, HEIGHT);
 
     // ── Zone de tracé ──────────────────────────────────────────
     int ox = 80;                    // origine X (marge gauche)
@@ -104,8 +109,13 @@ int display() {
     int vs_index = 6;               // échelle Y initiale     : 1 V/div    les valeurs sont choisis dans les 2 tableau definit au dessus
     int paused   = 0;
 
+    // Curseurs différentiels (M = toggle, 1/2 = poser le curseur à la position souris)
+    int diff_mode = 0;
+    int cur1_x    = -1;
+    int cur2_x    = -1;
+
     // Snapshot local (copié hors mutex pour le rendu)
-    int *snap = malloc(sizeof(int) * TAILLE_BUFFER);              // au plus 1 pixel = 1 sample affiché
+    int *snap = malloc(sizeof(int) * TAILLE_BUFFER);              // au plus 1 pixel = 1 échantillon affiché
     int   snap_count = 0;                                         // on cree un deuxieme buffer qui contiendra uniquement les données a affiché
     long  snap_write_index = 0;                                   //la ou nous somme dans le buffer de copie
 
@@ -124,7 +134,7 @@ int display() {
                 // Flèches gauche/droite : base de temps
                 if (ev.key.keysym.sym == SDLK_LEFT) {
                     if (tb_index > 0) 
-                      tb_index--;                                                   // augmenter ou diminuer tb(time base ) et vs(volt scale), permet de changer la base de temps
+                      tb_index--;                                                   // augmenter ou diminuer tb (base de temps) et vs (échelle V/div), permet de changer la base de temps
                 }
                 if (ev.key.keysym.sym == SDLK_RIGHT) {
                     if (tb_index < N_TIME_BASES - 1) 
@@ -132,12 +142,26 @@ int display() {
                 }
                 // Flèches haut/bas : échelle Y
                 if (ev.key.keysym.sym == SDLK_UP) {
-                    if (vs_index > 0) 
+                    if (vs_index > 0)
                       vs_index--;
                 }
                 if (ev.key.keysym.sym == SDLK_DOWN) {
-                    if (vs_index < N_VOLT_SCALES - 1) 
+                    if (vs_index < N_VOLT_SCALES - 1)
                       vs_index++;
+                }
+                // M : activer / désactiver les curseurs différentiels
+                if (ev.key.keysym.sym == SDLK_m) {
+                    diff_mode = !diff_mode;
+                    if (!diff_mode) { cur1_x = -1; cur2_x = -1; }
+                }
+                // 1 / 2 : poser le curseur correspondant à la position de la souris
+                if (diff_mode && (ev.key.keysym.sym == SDLK_1 || ev.key.keysym.sym == SDLK_2)) {
+                    int mx_now, my_now;
+                    SDL_GetMouseState(&mx_now, &my_now);
+                    if (mx_now < ox)               mx_now = ox;
+                    if (mx_now > ox + plot_w - 1)  mx_now = ox + plot_w - 1;
+                    if (ev.key.keysym.sym == SDLK_1) cur1_x = mx_now;
+                    else                              cur2_x = mx_now;
                 }
             }
 
@@ -159,7 +183,7 @@ int display() {
         }
 
         // 2. SNAPSHOT DU BUFFER (copie du buffer partagé)
-        // On calcule combien de samples correspondent à l'écran entier
+        // On calcule combien d'échantillons correspondent à l'écran entier
         double secs_per_div   = TIME_BASES[tb_index];           // base de temps definit plus haut
         double total_secs     = secs_per_div * NDIV_X;          // durée totale visible , nombre de division horizontale * la base de temps
         int    samples_needed = (int)(total_secs * g_sample_rate); //definit le nombre de valeur dont on va avoir besoin
@@ -171,7 +195,7 @@ int display() {
         if (!paused) {
             pthread_mutex_lock(&g_mutex);                      // permet de proteger les données le temps de la capture
             long wi = g_write_index;                          // la ou nous somme actuellement dans l'acquisition
-            // Copie des `samples_needed` derniers samples
+            // Copie des `samples_needed` derniers échantillons
             snap_count = 0;
             for (int i = 0; i < samples_needed; i++) {
                 long idx = wi - samples_needed + i;           // on part de l'etat actuelle et on prends les valeurs dont en besoin derriere
@@ -211,7 +235,7 @@ int display() {
         SDL_RenderDrawLine(renderer, ox, oy, ox + plot_w, oy);   // axe 0V
         SDL_RenderDrawLine(renderer, ox, plot_top, ox, plot_top + plot_h);
 
-        // Graduations + labels 
+        // Graduations + étiquettes
         if (font) {
             SDL_Color blanc = {200, 200, 200, 255};
             SDL_Color rouge = {220, 80, 80, 255};
@@ -223,7 +247,7 @@ int display() {
                 SDL_RenderDrawLine(renderer, ox - 4, py, ox + 4, py);
                 char lbl[16];                                                  // numero de la graduation
                 snprintf(lbl, sizeof(lbl), "%.2fV", d * volts_per_div);
-                SDL_Surface *s = TTF_RenderText_Solid(font, lbl, blanc);      //crée la surface pour le numero de la graduation
+                SDL_Surface *s = TTF_RenderUTF8_Blended(font, lbl, blanc);      //crée la surface pour le numero de la graduation
                 if (s) {
                     SDL_Texture *t = SDL_CreateTextureFromSurface(renderer, s);
                     SDL_Rect r = {ox - 58, py - 7, 52, 14};
@@ -244,7 +268,7 @@ int display() {
                   snprintf(lbl, sizeof(lbl), "%.1fms", t_val * 1000.0);
                 else                     
                   snprintf(lbl, sizeof(lbl), "%.0fµs", t_val * 1e6);
-                SDL_Surface *s = TTF_RenderText_Solid(font, lbl, blanc);
+                SDL_Surface *s = TTF_RenderUTF8_Blended(font, lbl, blanc);
                 if (s) {
                     SDL_Texture *t = SDL_CreateTextureFromSurface(renderer, s);
                     SDL_Rect r = {px - 15, plot_top + plot_h + 5, 40, 14};
@@ -260,7 +284,7 @@ int display() {
             snprintf(vs_str, sizeof(vs_str), "%.2f V/div", volts_per_div);
 
             // Base de temps
-            SDL_Surface *s1 = TTF_RenderText_Solid(font, tb_str, rouge);
+            SDL_Surface *s1 = TTF_RenderUTF8_Blended(font, tb_str, rouge);
             if (s1) {
                 SDL_Texture *t1 = SDL_CreateTextureFromSurface(renderer, s1);
                 SDL_Rect r1 = {ox + 10, 8, 130, 16};
@@ -269,7 +293,7 @@ int display() {
                 SDL_FreeSurface(s1);
             }
             // Échelle Y
-            SDL_Surface *s2 = TTF_RenderText_Solid(font, vs_str, rouge);
+            SDL_Surface *s2 = TTF_RenderUTF8_Blended(font, vs_str, rouge);
             if (s2) {
                 SDL_Texture *t2 = SDL_CreateTextureFromSurface(renderer, s2);
                 SDL_Rect r2 = {ox + 160, 8, 100, 16};
@@ -280,7 +304,7 @@ int display() {
             // PAUSE
             if (paused) {
                 SDL_Color yellow = {255, 200, 0, 255};
-                SDL_Surface *sp = TTF_RenderText_Solid(font, "[ PAUSE ]", yellow);
+                SDL_Surface *sp = TTF_RenderUTF8_Blended(font, "[ PAUSE ]", yellow);
                 if (sp) {
                     SDL_Texture *tp = SDL_CreateTextureFromSurface(renderer, sp);
                     SDL_Rect rp = {WIDTH / 2 - 30, 8, 80, 16};
@@ -289,11 +313,11 @@ int display() {
                     SDL_FreeSurface(sp);
                 }
             }
-            // Samples affichés   en cas de pause permet de savoir ou on est
+            // Échantillons affichés : en cas de pause permet de savoir où on est
             char info[48];
             snprintf(info, sizeof(info), "%d samples | SR: %.0f Hz",
                      snap_count, g_sample_rate);
-            SDL_Surface *si = TTF_RenderText_Solid(font, info, blanc);
+            SDL_Surface *si = TTF_RenderUTF8_Blended(font, info, blanc);
             if (si) {
                 SDL_Texture *ti = SDL_CreateTextureFromSurface(renderer, si);
                 SDL_Rect ri = {WIDTH - 260, 8, 240, 16};
@@ -304,7 +328,7 @@ int display() {
         }
 
         // ── Tracé du signal ──────────────────────────────────────
-        // On mappe snap_count samples sur plot_w pixels
+        // On répartit snap_count échantillons sur plot_w pixels
         SDL_SetRenderDrawColor(renderer, 50, 220, 50, 255);  // vert oscilloscope
 
         if (snap_count >= 2) {
@@ -333,6 +357,87 @@ int display() {
             }
         }
 
+        // ── Curseurs différentiels ─────────────────────────────
+        if (diff_mode) {
+            SDL_Color jaune = {255, 220, 0, 255};
+            SDL_Color cyan  = {0, 220, 255, 255};
+
+            // Curseur 1 (jaune)
+            if (cur1_x >= ox && cur1_x <= ox + plot_w) {
+                SDL_SetRenderDrawColor(renderer, 255, 220, 0, 255);
+                SDL_RenderDrawLine(renderer, cur1_x, plot_top, cur1_x, plot_top + plot_h);
+                if (font) {
+                    SDL_Surface *s = TTF_RenderUTF8_Blended(font, "1", jaune);
+                    if (s) {
+                        SDL_Texture *t = SDL_CreateTextureFromSurface(renderer, s);
+                        SDL_Rect r = {cur1_x + 3, plot_top + 2, 10, 14};
+                        SDL_RenderCopy(renderer, t, NULL, &r);
+                        SDL_DestroyTexture(t);
+                        SDL_FreeSurface(s);
+                    }
+                }
+            }
+            // Curseur 2 (cyan)
+            if (cur2_x >= ox && cur2_x <= ox + plot_w) {
+                SDL_SetRenderDrawColor(renderer, 0, 220, 255, 255);
+                SDL_RenderDrawLine(renderer, cur2_x, plot_top, cur2_x, plot_top + plot_h);
+                if (font) {
+                    SDL_Surface *s = TTF_RenderUTF8_Blended(font, "2", cyan);
+                    if (s) {
+                        SDL_Texture *t = SDL_CreateTextureFromSurface(renderer, s);
+                        SDL_Rect r = {cur2_x + 3, plot_top + 2, 10, 14};
+                        SDL_RenderCopy(renderer, t, NULL, &r);
+                        SDL_DestroyTexture(t);
+                        SDL_FreeSurface(s);
+                    }
+                }
+            }
+
+            // Panneau Δt / ΔV / f (uniquement si les deux curseurs sont posés)
+            if (font && cur1_x >= ox && cur2_x >= ox && snap_count >= 2) {
+                double t1 = (double)(cur1_x - ox) / plot_w * total_secs;
+                double t2 = (double)(cur2_x - ox) / plot_w * total_secs;
+                double dt = t2 - t1;
+
+                int i1 = (int)((double)(cur1_x - ox) / (plot_w - 1) * (snap_count - 1));
+                int i2 = (int)((double)(cur2_x - ox) / (plot_w - 1) * (snap_count - 1));
+                if (i1 < 0) i1 = 0; if (i1 >= snap_count) i1 = snap_count - 1;
+                if (i2 < 0) i2 = 0; if (i2 >= snap_count) i2 = snap_count - 1;
+                double v1 = adc_to_volts(snap[i1]);
+                double v2 = adc_to_volts(snap[i2]);
+                double dv = v2 - v1;
+
+                char dt_str[32], dv_str[32], f_str[32];
+                double adt = fabs(dt);
+                if (adt >= 1.0)        snprintf(dt_str, sizeof(dt_str), "Δt=%.3fs",  dt);
+                else if (adt >= 0.001) snprintf(dt_str, sizeof(dt_str), "Δt=%.2fms", dt * 1000.0);
+                else                   snprintf(dt_str, sizeof(dt_str), "Δt=%.1fµs", dt * 1e6);
+
+                snprintf(dv_str, sizeof(dv_str), "ΔV=%.3fV", dv);
+
+                if (adt > 1e-12) {
+                    double f = 1.0 / adt;
+                    if (f >= 1e6)      snprintf(f_str, sizeof(f_str), "f=%.2fMHz", f / 1e6);
+                    else if (f >= 1e3) snprintf(f_str, sizeof(f_str), "f=%.2fkHz", f / 1e3);
+                    else               snprintf(f_str, sizeof(f_str), "f=%.1fHz",  f);
+                } else {
+                    snprintf(f_str, sizeof(f_str), "f=---");
+                }
+
+                char info[128];
+                snprintf(info, sizeof(info), "%s   %s   %s", dt_str, dv_str, f_str);
+                SDL_Color blanc2 = {220, 220, 220, 255};
+                SDL_Surface *sd = TTF_RenderUTF8_Blended(font, info, blanc2);
+                if (sd) {
+                    SDL_Texture *td = SDL_CreateTextureFromSurface(renderer, sd);
+                    SDL_Rect rd = {ox + 10, plot_top + plot_h + 20, sd->w, sd->h};
+                    SDL_RenderCopy(renderer, td, NULL, &rd);
+                    SDL_DestroyTexture(td);
+                    SDL_FreeSurface(sd);
+                }
+            }
+        }
+
         // Curseur de souris
         int mx, my;
         SDL_GetMouseState(&mx, &my);
@@ -351,7 +456,7 @@ int display() {
                 snprintf(coord, sizeof(coord), "t=%.1fµs  v=%.3fV",
                          cur_t * 1e6, cur_v);
             SDL_Color gris = {200, 200, 200, 255};
-            SDL_Surface *cs = TTF_RenderText_Solid(font, coord, gris);
+            SDL_Surface *cs = TTF_RenderUTF8_Blended(font, coord, gris);
             if (cs) {
                 SDL_Texture *ct = SDL_CreateTextureFromSurface(renderer, cs);
                 SDL_Rect cr = {mx + 12, my - 18, 170, 14};

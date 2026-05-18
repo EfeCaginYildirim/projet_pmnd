@@ -1,5 +1,5 @@
 //
-// Created by enzoa on 30/03/2026.
+// Créé par enzoa le 30/03/2026.
 //
 
 #ifndef UNTITLED3_TRAITEMENT_H

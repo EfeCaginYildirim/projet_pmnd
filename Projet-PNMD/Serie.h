@@ -1,5 +1,5 @@
 //
-// Created by enzoa on 31/03/2026.
+// Créé par enzoa le 31/03/2026.
 //
 
 #ifndef UNTITLED3_SERIE_H
