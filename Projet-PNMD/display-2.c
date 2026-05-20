@@ -210,8 +210,10 @@ int display() {
                 if (ev.type == SDL_MOUSEMOTION) {
                     int mx = ev.motion.x;
                     
-                    if (mx < ox + 1)           mx = ox + 1;
-                    if (mx > ox + plot_w - 2)  mx = ox + plot_w - 2;
+                    if (mx < ox + 1)           
+                        mx = ox + 1;
+                    if (mx > ox + plot_w - 2)  
+                        mx = ox + plot_w - 2;
 
                     if (cur1_dragging) {
                         cur1_x = mx;
@@ -351,7 +353,7 @@ int display() {
                     SDL_FreeSurface(sp);
                 }
             }
-            // Samples affichés   en cas de pause permet de savoir ou on est
+            // Samples affichés   nombre de valeurs affichée
             char info[48];
             snprintf(info, sizeof(info), "%d samples | SR: %.0f Hz",
                      snap_count, g_sample_rate);
@@ -374,7 +376,8 @@ int display() {
                 // Index dans snap proportionnel à px        on prends la partie entiere pour avoir l'index dans le buffer de la snapshot
                 int i1 = (int)((double) px      / (plot_w - 1) * (snap_count - 1));       // pour l'instant on va prendre des point a intervalle regulier proportionnellement
                 int i2 = (int)((double)(px + 1) / (plot_w - 1) * (snap_count - 1));       // on pourra plus tard changer la methode d'approche
-                if (i2 >= snap_count) i2 = snap_count - 1;
+                if (i2 >= snap_count) 
+                    i2 = snap_count - 1;
 
                 double v1 = adc_to_volts(snap[i1]);
                 double v2 = adc_to_volts(snap[i2]);
@@ -383,10 +386,14 @@ int display() {
                 int y2 = oy - (int)(v2 * pixels_per_volt);
 
                 // limite dans la zone de tracé
-                if (y1 < plot_top) y1 = plot_top;
-                if (y1 > plot_top + plot_h) y1 = plot_top + plot_h;
-                if (y2 < plot_top) y2 = plot_top;
-                if (y2 > plot_top + plot_h) y2 = plot_top + plot_h;
+                if (y1 < plot_top) 
+                    y1 = plot_top;
+                if (y1 > plot_top + plot_h) 
+                    y1 = plot_top + plot_h;
+                if (y2 < plot_top) 
+                    y2 = plot_top;
+                if (y2 > plot_top + plot_h) 
+                    y2 = plot_top + plot_h;
 
                 SDL_RenderDrawLine(renderer,                  // on incremente simple px pour le tracer comme on a deja definit le nombre de pixel a affiché
                     ox + px,     y1,                            
@@ -452,8 +459,20 @@ int display() {
                 if (i2 < 0) i2 = 0; 
                 if (snap_count > 0 && i2 >= snap_count) i2 = snap_count - 1;
                 
-                double v1 = (snap_count >= 2) ? adc_to_volts(snap[i1]) : 0.0;
-                double v2 = (snap_count >= 2) ? adc_to_volts(snap[i2]) : 0.0;
+                double v1;
+
+                if (snap_count >= 2) {
+                    v1 = adc_to_volts(snap[i1]);
+                } else {
+                    v1 = 0.0;
+                }
+                double v2;
+
+                if (snap_count >= 2) {
+                    v2 = adc_to_volts(snap[i2]);
+                } else {
+                    v2 = 0.0;
+                }
                 double dv = v2 - v1;
 
                 char dt_str[32], dv_str[32], f_str[32];
@@ -471,15 +490,18 @@ int display() {
                 // Calcul de la fréquence sur la valeur absolue de Delta t
                 if (adt > 1e-9) { // Sécurité à 1 nanoseconde près
                     double f = 1.0 / adt;
-                    if (f >= 1e6)      snprintf(f_str, sizeof(f_str), "f=%.2fMHz", f / 1e6);
-                    else if (f >= 1e3) snprintf(f_str, sizeof(f_str), "f=%.2fkHz", f / 1e3);
-                    else               snprintf(f_str, sizeof(f_str), "f=%.3fHz",  f);
+                    if (f >= 1e6)      
+                        snprintf(f_str, sizeof(f_str), "f=%.2fMHz", f / 1e6);
+                    else if (f >= 1e3) 
+                        snprintf(f_str, sizeof(f_str), "f=%.2fkHz", f / 1e3);
+                    else               
+                        snprintf(f_str, sizeof(f_str), "f=%.3fHz",  f);
                 } else {
                     snprintf(f_str, sizeof(f_str), "f=---");
                 }
 
                 char info[128];
-                snprintf(info, sizeof(info), "%s   %s   %s", dt_str, dv_str, f_str);
+                snprintf(info, sizeof(info), "%s   %s   ", dt_str, dv_str);
                 
                 SDL_Color cyan_panel = {0, 255, 255, 255};
                 SDL_Surface *sd = TTF_RenderUTF8_Blended(font, info, cyan_panel);
@@ -507,6 +529,7 @@ int display() {
                 snprintf(coord, sizeof(coord), "t=%.2fms  v=%.3fV", cur_t * 1000.0, cur_v);
             else
                 snprintf(coord, sizeof(coord), "t=%.1fµs  v=%.3fV", cur_t * 1e6, cur_v);
+                
             SDL_Color gris = {200, 200, 200, 255};
             SDL_Surface *cs = TTF_RenderUTF8_Blended(font, coord, gris);
             if (cs) {
