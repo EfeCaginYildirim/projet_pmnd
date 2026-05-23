@@ -26,7 +26,7 @@ int init_liaison_serie() {
 
     dcbSerialParams.DCBlength = sizeof(dcbSerialParams);
     GetCommState(hSerial, &dcbSerialParams);
-    dcbSerialParams.BaudRate = CBR_115200;
+    dcbSerialParams.BaudRate = CBR_1000000;
     dcbSerialParams.ByteSize = 8;
     dcbSerialParams.StopBits = ONESTOPBIT;
     dcbSerialParams.Parity   = NOPARITY;
@@ -41,7 +41,7 @@ int init_liaison_serie() {
     return 0;
 }
 
-int lire_valeur_serie() {
+int lire_valeur_serie2() {
     char bufferSW[100];
     DWORD bytesRead;
     
@@ -118,8 +118,8 @@ int init_liaison_serie() {
     tcgetattr(fd_serial, &tty);
 
     // Configuration 115200 Bauds, 8 bits, 1 stop, pas de parité
-    cfsetospeed(&tty, B115200);
-    cfsetispeed(&tty, B115200);
+    cfsetospeed(&tty, B1000000);
+    cfsetispeed(&tty, B1000000);
     tty.c_cflag = (tty.c_cflag & ~CSIZE) | CS8;
     tty.c_iflag &= ~IGNBRK;
     tty.c_lflag = 0;
@@ -155,7 +155,7 @@ int lire_valeur_serie() {
         if (raw < 0) raw = 0;
         if (raw > 4095) raw = 4095;
         fake_count++;
-        usleep(1000); // ~1 kHz
+        //usleep(2); // 
         return raw;
     }
 

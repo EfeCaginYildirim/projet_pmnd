@@ -226,6 +226,20 @@ int display() {
 
         // 2. SNAPSHOT DU BUFFER (copie du buffer partagé)
         // On calcule combien de samples correspondent à l'écran entier
+        static long last_count = 0;
+        static Uint32 last_time = 0;
+
+        Uint32 now = SDL_GetTicks();
+
+        if(now - last_time >= 1000) {
+
+            long diff = g_write_index - last_count;
+
+            g_sample_rate = diff;
+
+            last_count = g_write_index;
+            last_time = now;
+        }
         double secs_per_div   = TIME_BASES[tb_index];           // base de temps definit plus haut
         double total_secs     = secs_per_div * NDIV_X;          // durée totale visible , nombre de division horizontale * la base de temps
         int    samples_needed = (int)(total_secs * g_sample_rate); //definit le nombre de valeur dont on va avoir besoin
@@ -542,7 +556,7 @@ int display() {
         }
 
         SDL_RenderPresent(renderer);
-        SDL_Delay(16);
+        SDL_Delay(2);
     }
     free(snap);
     SDL_DestroyRenderer(renderer);

@@ -6,7 +6,7 @@
 #include "display-2.h"
 
 
-#define TAILLE_BUFFER 1000000 // 1 million pour être large
+#define TAILLE_BUFFER 10000000 // 1 million pour être large
 
 // ====================================================================
 // LE COFFRE-FORT (Variables globales)
@@ -17,7 +17,7 @@ int  g_buffer[TAILLE_BUFFER];
 long g_write_index = 0;   // L'index ABSOLU (il ne revient jamais à 0)
 int  g_running = 1;
 
-double g_sample_rate = 1000.0;       // Fréquence en Hz
+double g_sample_rate   ;     // Fréquence en Hz
 
 // ====================================================================
 // THREAD 1 : L'ACQUISITION (Priorité : Vitesse)
