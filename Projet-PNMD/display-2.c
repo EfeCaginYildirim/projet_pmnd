@@ -247,7 +247,7 @@ int display() {
         if (samples_needed > TAILLE_BUFFER) samples_needed = TAILLE_BUFFER;
 
         if (!paused) {
-            pthread_mutex_lock(&g_mutex);                      // permet de proteger les données le temps de la capture
+            //pthread_mutex_lock(&g_mutex);                      // permet de proteger les données le temps de la capture
             long wi = g_write_index;                          // la ou nous somme actuellement dans l'acquisition
             // Copie des `samples_needed` derniers samples
             snap_count = 0;
@@ -262,7 +262,7 @@ int display() {
                 }
             }
             snap_write_index = wi;                                   // permet de savoir a quelle moment a ete pris la snapshot car le buffer initiale continue
-            pthread_mutex_unlock(&g_mutex);
+           // pthread_mutex_unlock(&g_mutex);
         }
 
         // 3. RENDU

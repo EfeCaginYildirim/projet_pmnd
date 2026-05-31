@@ -6,7 +6,7 @@
 #include "display-2.h"
 
 
-#define TAILLE_BUFFER 10000000 // 1 million pour être large
+#define TAILLE_BUFFER 1000000 // 1 million pour être large
 
 // ====================================================================
 // LE COFFRE-FORT (Variables globales)
@@ -27,11 +27,11 @@ void *acquisition_stm32(void *arg) {
         int valeur = lire_valeur_serie();
 
         if (valeur != -1) {
-            pthread_mutex_lock(&g_mutex);
+          //  pthread_mutex_lock(&g_mutex);
             // On utilise le modulo uniquement au moment d'écrire dans le tableau
             g_buffer[g_write_index % TAILLE_BUFFER] = valeur;
             g_write_index++; 
-            pthread_mutex_unlock(&g_mutex);
+          //  pthread_mutex_unlock(&g_mutex);
         } else {
             usleep(100); // Petit repos si rien sur l'USB
         }

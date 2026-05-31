@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
+#include <stdint.h>
 
 // =========================================================================
 // ========================= VERSION WINDOWS ===============================
@@ -26,38 +28,46 @@ int init_liaison_serie() {
 
     dcbSerialParams.DCBlength = sizeof(dcbSerialParams);
     GetCommState(hSerial, &dcbSerialParams);
-    dcbSerialParams.BaudRate = CBR_1000000;
+    
+    // Configuration à 500 000 Bauds pour s'aligner avec la STM32
+    dcbSerialParams.BaudRate = 500000;
     dcbSerialParams.ByteSize = 8;
     dcbSerialParams.StopBits = ONESTOPBIT;
     dcbSerialParams.Parity   = NOPARITY;
     SetCommState(hSerial, &dcbSerialParams);
 
-    timeouts.ReadIntervalTimeout = 50;
-    timeouts.ReadTotalTimeoutConstant = 50; // On réduit le timeout pour que ça aille vite !
-    timeouts.ReadTotalTimeoutMultiplier = 10;
+    timeouts.ReadIntervalTimeout = MAXDWORD; // Mode non-bloquant immédiat
+    timeouts.ReadTotalTimeoutConstant = 0;
+    timeouts.ReadTotalTimeoutMultiplier = 0;
     SetCommTimeouts(hSerial, &timeouts);
 
-    printf("Port COM3 ouvert (Windows) !\n");
+    printf("Port COM3 ouvert à 500 000 bauds (Windows) !\n");
     return 0;
 }
 
-int lire_valeur_serie2() {
-    char bufferSW[100];
+int lire_valeur_serie() {
+    uint16_t sync_word = 0;
+    uint16_t valeur_brute = 0;
     DWORD bytesRead;
     
-    if (ReadFile(hSerial, bufferSW, sizeof(bufferSW) - 1, &bytesRead, NULL)) {
-        if (bytesRead > 0) {
-            bufferSW[bytesRead] = '\0';
-            return atoi(bufferSW); // Convertit le texte en entier
+    // Étape 1 : Recherche du Header de synchronisation 0xAAAA
+    while (sync_word != 0xAAAA) {
+        if (!ReadFile(hSerial, &sync_word, 2, &bytesRead, NULL) || bytesRead <= 0) {
+            return -1;
         }
     }
-    return -1; // Code d'erreur si rien n'est lu
-}
 
+    // Étape 2 : Lecture de la valeur sur 2 octets
+    if (ReadFile(hSerial, &valeur_brute, 2, &bytesRead, NULL) && bytesRead == 2) {
+        return (int)valeur_brute;
+    }
+    return -1;
+}
 
 void fermer_liaison_serie() {
     CloseHandle(hSerial);
 }
+
 void envoyer_commande_serie(char cmd) {
     DWORD bytesWritten;
     WriteFile(hSerial, &cmd, 1, &bytesWritten, NULL);
@@ -70,7 +80,6 @@ void envoyer_commande_serie(char cmd) {
 
 #include <fcntl.h>
 #include <termios.h>
-#include <unistd.h>
 #include <dirent.h>
 #include <math.h>
 
@@ -101,7 +110,7 @@ int init_liaison_serie() {
     char port[64];
 #ifdef __APPLE__
     if (trouver_port_mac(port, sizeof(port)) != 0)
-        snprintf(port, sizeof(port), "/dev/tty.usbmodem"); // n'existera pas → bascule en mode démo
+        snprintf(port, sizeof(port), "/dev/tty.usbmodem"); 
 #else
     snprintf(port, sizeof(port), "/dev/ttyACM0");
 #endif
@@ -111,21 +120,22 @@ int init_liaison_serie() {
     if (fd_serial < 0) {
         printf("Port serie indisponible (%s) — MODE DEMO active (sinusoide 50 Hz).\n", port);
         fake_mode = 1;
-        return 0; // on continue en mode démo, l'UI s'ouvre quand même
+        return 0; // On bascule sur la génération virtuelle, le logiciel ne crash pas
     }
 
     struct termios tty;
     tcgetattr(fd_serial, &tty);
 
-    // Configuration 115200 Bauds, 8 bits, 1 stop, pas de parité
+    // Configuration à 500 000 Bauds (vitesse cible du protocole binaire)
     cfsetospeed(&tty, B1000000);
     cfsetispeed(&tty, B1000000);
+    
     tty.c_cflag = (tty.c_cflag & ~CSIZE) | CS8;
     tty.c_iflag &= ~IGNBRK;
     tty.c_lflag = 0;
     tty.c_oflag = 0;
-    tty.c_cc[VMIN]  = 0;
-    tty.c_cc[VTIME] = 1; // Timeout de 0.1 seconde
+    tty.c_cc[VMIN]  = 1;   // Attend au moins 1 octet pour ne pas tourner dans le vide
+    tty.c_cc[VTIME] = 0;   
     tty.c_iflag &= ~(IXON | IXOFF | IXANY);
     tty.c_cflag |= (CLOCAL | CREAD);
     tty.c_cflag &= ~(PARENB | PARODD);
@@ -133,7 +143,7 @@ int init_liaison_serie() {
     tty.c_cflag &= ~CRTSCTS;
 
     tcsetattr(fd_serial, TCSANOW, &tty);
-    printf("Port %s ouvert !\n", port);
+    printf("Port %s ouvert à 500 000 bauds !\n", port);
     return 0;
 }
 
@@ -148,37 +158,144 @@ void envoyer_commande_serie(char cmd) {
 
 int lire_valeur_serie() {
     if (fake_mode) {
-        // Sinusoide 50 Hz, centree a 1.65V, amplitude 1.4V, echantillonnage ~1 kHz
-        double t = fake_count * 0.001;
-        double v = 1.65 + 1.4 * sin(2.0 * M_PI * 50.0 * t);
+        double t = fake_count * 0.0001; 
+        double v = 1.65 + 1.4 * sin(2.0 * M_PI * 50.0 * t); 
+        int raw = (int)(v * 4095.0 / 3.3);
+        
+        if (raw < 0) raw = 0;
+        if (raw > 4095) raw = 4095;
+        
+        fake_count++;
+        usleep(100); 
+        return raw;
+    }
+
+    static int echantillons_restants = 0;
+    uint16_t valeur_brute = 0;
+
+    // Étape 1 : Recherche du Header 0xAAAA si on commence un nouveau paquet
+    if (echantillons_restants == 0) {
+        uint8_t c1 = 0, c2 = 0;
+        while (1) {
+            if (read(fd_serial, &c1, 1) <= 0) return -1;
+            if (c1 == 0xAA) {
+                if (read(fd_serial, &c2, 1) <= 0) return -1;
+                if (c2 == 0xAA) {
+                    echantillons_restants = 50; // Aligné ! 50 points attendus
+                    break;
+                }
+            }
+        }
+    }
+
+    // Étape 2 : Lecture des données à l'intérieur du paquet
+    if (echantillons_restants > 0) {
+        int n = read(fd_serial, &valeur_brute, 2);
+        if (n == 2) {
+            echantillons_restants--;
+            return (int)valeur_brute; // Succès !
+        }
+        else if (n > 0) {
+            // Cas rare : on a lu 1 seul octet au lieu de 2 (donnée corrompue/coupée)
+            // Là oui, on a perdu l'alignement, on force la re-synchronisation
+            echantillons_restants = 0;
+            return -1;
+        }
+    }
+
+    // Si n <= 0, le buffer est juste temporairement vide, 
+    // on quitte SANS remettre echantillons_restants à 0.
+    return -1;
+}
+/*
+int lire_valeur_serie() {
+    // ==========================================
+    // CAS 1 : MODE DÉMO (Carte débranchée)
+    // ==========================================
+    if (fake_mode) {
+        double t = fake_count * 0.0001; 
+        double v = 1.65 + 1.4 * sin(2.0 * M_PI * 50.0 * t); 
+        int raw = (int)(v * 4095.0 / 3.3);
+        
+        if (raw < 0) raw = 0;
+        if (raw > 4095) raw = 4095;
+        
+        fake_count++;
+        usleep(100); // Petit délai pour laisser respirer l'affichage
+        return raw; 
+    }
+
+    // ==========================================
+    // CAS 2 : MODE RÉEL (Binaire brut sans Header)
+    // ==========================================
+    uint16_t valeur_brute = 0;
+
+    // On pioche directement 2 octets du port série sans se poser de question
+    if (read(fd_serial, &valeur_brute, 2) == 2) {
+        return (int)valeur_brute; // Renvoie la valeur propre (0 à 4095)
+    }
+    
+    return -1; // Rien sur le port série pour l'instant
+}
+*/
+/*
+int lire_valeur_serie() {
+    if (fake_mode) {
+        // ... (garde ton mode démo actuel)
+    }
+
+    uint8_t c1, c2;
+    uint16_t valeur_brute = 0;
+    
+    // Étape 1 : Chasse au Header octet par octet pour être indestructible
+    while (1) {
+        if (read(fd_serial, &c1, 1) <= 0) return -1;
+        if (c1 == 0xAA) {
+            if (read(fd_serial, &c2, 1) <= 0) return -1;
+            if (c2 == 0xAA) {
+                break; // On a trouvé 0xAAAA ! On est parfaitement aligné !
+            }
+        }
+    }
+
+    // Étape 2 : On lit le nombre de 2 octets juste après
+    if (read(fd_serial, &valeur_brute, 2) == 2) {
+        return (int)valeur_brute;
+    }
+    
+    return -1;
+}
+*/
+/*
+int lire_valeur_serie() {
+    // SÉCURITÉ : Si la carte n'est pas branchée, on simule une sinusoïde propre
+    if (fake_mode) {
+        double t = fake_count * 0.0001; // Échantillonnage simulé à 10 kHz
+        double v = 1.65 + 1.4 * sin(2.0 * M_PI * 50.0 * t); // Sinus 50 Hz centré à 1.65V
         int raw = (int)(v * 4095.0 / 3.3);
         if (raw < 0) raw = 0;
         if (raw > 4095) raw = 4095;
         fake_count++;
-        //usleep(2); // 
         return raw;
     }
 
-    char buffer[32];
-    int i = 0;
-    char c;
-
-    // On lit 1 par 1 jusqu'à trouver la fin de la ligne ('\n')
-    while (read(fd_serial, &c, 1) > 0) {
-        if (c == '\n') break;           // Fin du mot !
-        if (c != '\r' && i < 31) {      // On ignore les retours chariot
-            buffer[i] = c;
-            i++;
+    uint16_t sync_word = 0;
+    uint16_t valeur_brute = 0;
+    
+    // Étape 1 : Recherche active du Header de synchronisation (0xAAAA)
+    // On lit par paires d'octets jusqu'à trouver le début d'un paquet
+    while (sync_word != 0xAAAA) {
+        if (read(fd_serial, &sync_word, 2) <= 0) {
+            return -1; // Rien à lire sur le port pour le moment
         }
     }
 
-    // Si on a bien lu un truc, on le convertit en nombre
-    if (i > 0) {
-        buffer[i] = '\0'; // On ferme la chaîne de caractères
-        return atoi(buffer);
+    // Étape 2 : On extrait l'échantillon binaire qui suit immédiatement (2 octets)
+    if (read(fd_serial, &valeur_brute, 2) == 2) {
+        return (int)valeur_brute; // Renvoie la valeur pure 12 bits de l'ADC
     }
-
-    return -1; // Rien reçu
-}
+    
+    return -1;
+}*/
 
 #endif
