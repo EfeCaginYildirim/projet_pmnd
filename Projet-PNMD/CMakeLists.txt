@@ -16,6 +16,8 @@ add_executable(Projet-PMND
         Serie.h
         display-2.c
         display-2.h
+        display-3.c
+        display-3.h
 )
 
 # Liaison avec les bibliothèques (SDL2, Textes et Maths avec 'm')

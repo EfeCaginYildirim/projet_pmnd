@@ -167,7 +167,7 @@ int display() {
                 }
             }
 
-            if (ev.type == SDL_MOUSEWHEEL) {                                         //evenement SDL pour le changement de la base de temps
+            if (ev.type == SDL_MOUSEWHEEL ) {                                         //evenement SDL pour le changement de la base de temps
                 if (SDL_GetModState() & KMOD_SHIFT) {
                     // Shift + molette → échelle Y
                     if (ev.wheel.y > 0 && vs_index > 0)               
