@@ -100,7 +100,7 @@ int display2() {
         printf("Avertissement TTF_OpenFont: %s\n", TTF_GetError());
 
     SDL_Window *window = SDL_CreateWindow(
-        "Oscilloscope numérique (scroll = base de temps, Shift+scroll = Volts/div)",
+        "Oscilloscope numérique (scroll = base de temps, Shift+scroll = Volts/div , f11 fullscreen)",
         SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
         WIDTH, HEIGHT, 0);
     SDL_Renderer *renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
