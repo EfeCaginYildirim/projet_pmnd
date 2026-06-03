@@ -12,7 +12,7 @@ CFLAGS = -Wall -Wextra $(shell sdl2-config --cflags)
 LDFLAGS = -lpthread $(shell sdl2-config --libs) -lSDL2_ttf -lm
 
 # La liste de TOUS nos fichiers sources
-SRCS = main.c Serie.c Traitement.c display-2.c
+SRCS = main.c Serie.c Traitement.c display-2.c display-3.c
 
 OBJS = $(SRCS:.c=.o)
 TARGET = oscillo

@@ -297,7 +297,7 @@ int display2() {
 
         Uint32 now = SDL_GetTicks();
         
-        if((now - last_time >= 1000) && test ==0) {
+        /*if((now - last_time >= 1000) && test ==0) {
 
             long diff = g_write_index - last_count;
 
@@ -306,7 +306,8 @@ int display2() {
             last_count = g_write_index;
             last_time = now;
             test =1 ;
-        }
+        }*/
+        g_sample_rate=50000;
         double secs_per_div;
         double total_secs;
         int    samples_needed;
@@ -327,7 +328,7 @@ int display2() {
 
         if (!paused) {
 
-            pthread_mutex_lock(&g_mutex);                      // permet de proteger les données le temps de la capture
+            //pthread_mutex_lock(&g_mutex);                      // permet de proteger les données le temps de la capture
             long wi = g_write_index; 
                                      // la ou nous somme actuellement dans l'acquisition
             // Copie des `samples_needed` derniers samples
@@ -342,7 +343,7 @@ int display2() {
                     snap_count++;
                 }
             }
-            pthread_mutex_unlock(&g_mutex);
+            //pthread_mutex_unlock(&g_mutex);
         }   
         
         
@@ -531,7 +532,7 @@ int display2() {
 
         }}
         if(g_stop_acquisition){
-            pthread_mutex_lock(&g_mutex);
+           // pthread_mutex_lock(&g_mutex);
             for (int px = 0; px < plot_w - 1; px++) {
                 // Index dans snap proportionnel à px        on prends la partie entiere pour avoir l'index dans le buffer de la snapshot
                 int i1 = (int)((double) px      * (BUFFER_TRIGGER -1)) / (plot_w - 1) ;       // pour l'instant on va prendre des point a intervalle regulier proportionnellement
@@ -580,7 +581,8 @@ int display2() {
         
         }}
     
-    pthread_mutex_unlock(&g_mutex);
+    //
+    // pthread_mutex_unlock(&g_mutex);
 }
 
         // ── Curseurs différentiels ─────────────────────────────

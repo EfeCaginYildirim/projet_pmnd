@@ -193,6 +193,7 @@ int lire_valeur_serie() {
         int n = read(fd_serial, &valeur_brute, 2);
         if (n == 2) {
             echantillons_restants--;
+            printf("%d \n",valeur_brute);
             return (int)valeur_brute; // Succès !
         }
         else if (n > 0) {
