@@ -52,7 +52,8 @@ static const double TIME_BASES[] = {
     0.500000,
     1.000000,  // 1 s/div
     2.000000,
-    5.000000,
+    5.000000
+
 };
 #define N_TIME_BASES (int)(sizeof(TIME_BASES) / sizeof(TIME_BASES[0]))
 

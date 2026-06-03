@@ -34,6 +34,7 @@ int g_stop_acquisition ;
 void *acquisition_stm32(void *arg) {
     while(g_running) {
         int valeur = lire_valeur_serie();
+        if(valeur>4095 ) valeur=g_buffer[(g_write_index-1) % TAILLE_BUFFER ];
 
         if (valeur != -1) {
           //  pthread_mutex_lock(&g_mutex);
