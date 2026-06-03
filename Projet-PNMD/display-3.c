@@ -16,11 +16,13 @@ extern double g_sample_rate;
 extern int g_stop_acquisition ;
 extern int trig[] ;
 extern double seuil ;
+extern long trigger_index ;
+extern int trigger ;
 
 int fullscreen = 0 ;
 
 #define TAILLE_BUFFER 1000000
-#define BUFFER_TRIGGER 1160
+#define BUFFER_TRIGGER 1140
 #define POURCENTAGE_AVANT 0.20 
 
 #define WIDTH  1280
@@ -180,6 +182,8 @@ int display2() {
                 }
                 if (ev.key.keysym.sym == SDLK_k){
                     g_stop_acquisition = 0 ;
+                    trigger =0 ;
+                    trigger_index =0 ;
                 }
                 if (ev.key.keysym.sym ==SDLK_F11) {
                     fullscreen = !fullscreen;
@@ -571,6 +575,9 @@ int display2() {
                     y2 = plot_top;
                 if (y2 > plot_top + plot_h) 
                     y2 = plot_top + plot_h;
+                if(px == (POURCENTAGE_AVANT*BUFFER_TRIGGER)){
+                    SDL_SetRenderDrawColor(renderer, 200 , 55 , 55 , 200);
+                }
                 if(snap_count > plot_w) {
                 SDL_RenderDrawLine(renderer,                  // on incremente simple px pour le tracer comme on a deja definit le nombre de pixel a affiché
                     ox + px,     y1,                            
@@ -691,7 +698,7 @@ int display2() {
                 }
 
                 char info[128];
-                snprintf(info, sizeof(info), "%s   %s   ", dt_str, dv_str);
+                snprintf(info, sizeof(info), "%s   %s  %s ", dt_str, dv_str , f_str);
                 
                 SDL_Color cyan_panel = {0, 255, 255, 255};
                 SDL_Surface *sd = TTF_RenderUTF8_Blended(font, info, cyan_panel);
@@ -750,7 +757,7 @@ int display2() {
 
     }
         SDL_RenderPresent(renderer);
-        SDL_Delay(2);
+        SDL_Delay(16);
     }
     free(snap);
     SDL_DestroyRenderer(renderer);

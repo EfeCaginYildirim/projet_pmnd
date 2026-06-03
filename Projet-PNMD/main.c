@@ -8,7 +8,7 @@
 
 
 #define TAILLE_BUFFER 1000000 // 1 million pour être large
-#define BUFFER_TRIGGER 10000
+#define BUFFER_TRIGGER 1140
 #define POURCENTAGE_AVANT 0.20 
 
 // ====================================================================
@@ -52,7 +52,7 @@ void *acquisition_stm32(void *arg) {
             trigger = 1;
             trigger_index = wi;
         }
-         if (trigger == 1 && (wi - trigger_index >= 800)) {
+         if (trigger == 1 && (wi - trigger_index >= (1-POURCENTAGE_AVANT)*BUFFER_TRIGGER)) {
             pthread_mutex_lock(&g_mutex);
             g_stop_acquisition = 1;
 
@@ -65,7 +65,7 @@ void *acquisition_stm32(void *arg) {
                 trig[j++] = g_buffer[((1*i) % TAILLE_BUFFER + TAILLE_BUFFER) % TAILLE_BUFFER];
                 
             }
-            //pthread_mutex_unlock(&g_mutex);
+            pthread_mutex_unlock(&g_mutex);
         }
 
             

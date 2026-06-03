@@ -159,7 +159,7 @@ void envoyer_commande_serie(char cmd) {
 int lire_valeur_serie() {
     if (fake_mode) {
         double t = fake_count * 0.0001; 
-        double v = 1.65 + 1.4 * sin(2.0 * M_PI * 50.0 * t); 
+        double v = 1.65 + 1.4 * sin(2.0 * M_PI * 50.0 * t) * sin(2.0 * M_PI * 0.1 * t);  
         int raw = (int)(v * 4095.0 / 3.3);
         
         if (raw < 0) raw = 0;
