@@ -8,7 +8,7 @@
 
 
 #define TAILLE_BUFFER 1000000 // 1 million pour être large
-#define BUFFER_TRIGGER 1140
+#define BUFFER_TRIGGER 11400
 #define POURCENTAGE_AVANT 0.20 
 
 // ====================================================================

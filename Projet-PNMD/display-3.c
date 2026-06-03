@@ -22,7 +22,7 @@ extern int trigger ;
 int fullscreen = 0 ;
 
 #define TAILLE_BUFFER 1000000
-#define BUFFER_TRIGGER 1140
+#define BUFFER_TRIGGER 11400
 #define POURCENTAGE_AVANT 0.20 
 
 #define WIDTH  1280
@@ -566,6 +566,9 @@ int display2() {
                 
                 int y1 = oy - (int)(v1 * pixels_per_volt);    // conversions des valeurs en position sur la fenetre SDL
                 int y2 = oy - (int)(v2 * pixels_per_volt);
+                int trigger_index = (int)(POURCENTAGE_AVANT * BUFFER_TRIGGER);
+
+                int trigger_px = (trigger_index * (plot_w - 1))/ (BUFFER_TRIGGER - 1);
 
                 // limite dans la zone de tracé
                 if (y1 < plot_top) 
@@ -576,10 +579,27 @@ int display2() {
                     y2 = plot_top;
                 if (y2 > plot_top + plot_h) 
                     y2 = plot_top + plot_h;
-                if(px == (POURCENTAGE_AVANT*BUFFER_TRIGGER)){
+
+                SDL_SetRenderDrawColor(renderer, 55 , 200 , 55 , 200);
+                if(px == trigger_px){
                     SDL_SetRenderDrawColor(renderer, 200 , 55 , 55 , 200);
+                    int tx = ox + px;  // position x du trigger
+                    int ty = oy;               // haut de la zone de tracé
+
+                    SDL_SetRenderDrawColor(renderer, 255, 255, 0, 255); // jaune
+
+                  for(int i = 0; i < 10; i++) {
+                    SDL_RenderDrawLine(
+                    renderer,
+                    tx - i,
+                    ty + i,
+                    tx + i,
+                    ty + i
+                    );
+}               
                 }
-                if(snap_count > plot_w) {
+                
+                if(BUFFER_TRIGGER > plot_w) {
                 SDL_RenderDrawLine(renderer,                  // on incremente simple px pour le tracer comme on a deja definit le nombre de pixel a affiché
                     ox + px,     y1,                            
                     ox + px , y2);
