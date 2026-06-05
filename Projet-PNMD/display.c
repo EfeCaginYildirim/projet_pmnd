@@ -4,8 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "display-3.h"
-#include "Traitement.h"
+#include "display.h"
 #include "pthread.h"
 
 // Références vers le buffer partagé défini dans main.c
@@ -13,7 +12,7 @@ extern volatile int  g_buffer[];
 extern volatile long g_write_index;
 extern pthread_mutex_t g_mutex;
 extern double g_sample_rate;
-extern int g_stop_acquisition ;
+extern int g_trigger_mode ;
 extern int trig[] ;
 extern double seuil ;
 extern long trigger_index ;
@@ -21,9 +20,7 @@ extern int trigger ;
 
 int fullscreen = 0 ;
 
-#define TAILLE_BUFFER 1000000
-#define BUFFER_TRIGGER 11400
-#define POURCENTAGE_AVANT 0.20 
+
 
 #define WIDTH  1280
 #define HEIGHT  720
@@ -84,7 +81,9 @@ static void format_timebase(char *out, size_t sz, double secs_per_div) {
 }
 
 
-int display2() {
+int display() {
+
+// initialisation SDL 
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
         printf("Erreur SDL_Init : %s\n", SDL_GetError());
         return 1;
@@ -135,7 +134,7 @@ int display2() {
     char seuil_str[16] = "2.00";
     int seuil_editing = 0;  // 1 si le champ est actif
 
-// Le rectangle de l'encadré
+
     
    
     
@@ -150,6 +149,7 @@ int display2() {
     int plot_w = width - ox - 40;   // largeur utile
     int plot_h = height - 80;       // hauteur utile
     int plot_top = oy - plot_h / 2;
+    // Rectangle de sueil modifiable
     SDL_Rect seuil_box = {ox + 300, 10, 80, 20};
         
     
@@ -182,7 +182,7 @@ int display2() {
                       vs_index++;
                 }
                 if (ev.key.keysym.sym == SDLK_k){
-                    g_stop_acquisition = 0 ;
+                    g_trigger_mode = 0 ;
                     trigger =0 ;
                     trigger_index =0 ;
                 }
@@ -215,7 +215,7 @@ int display2() {
                       vs_index--;
                     if (ev.wheel.y < 0 && vs_index < N_VOLT_SCALES-1) 
                       vs_index++;
-                } else if (!g_stop_acquisition){
+                } else if (!g_trigger_mode){
                     // Molette seule → base de temps
                     if (ev.wheel.y > 0 && tb_index > 0)               
                       tb_index--;
@@ -297,32 +297,17 @@ int display2() {
     
         // 2. SNAPSHOT DU BUFFER (copie du buffer partagé)
         // On calcule combien de samples correspondent à l'écran entier
-        static long last_count = 0;
-        static Uint32 last_time = 0;
-
-        Uint32 now = SDL_GetTicks();
         
-        /*if((now - last_time >= 1000) && test ==0) {
-
-            long diff = g_write_index - last_count;
-
-            g_sample_rate = diff;
-
-            last_count = g_write_index;
-            last_time = now;
-            test =1 ;
-        }*/
-        g_sample_rate=50000;
         double secs_per_div;
         double total_secs;
         int    samples_needed;
-        if(!g_stop_acquisition){
+        if(!g_trigger_mode){
         secs_per_div   = TIME_BASES[tb_index];           // base de temps definit plus haut
         total_secs     = secs_per_div * NDIV_X;          // durée totale visible , nombre de division horizontale * la base de temps
         samples_needed = (int)(total_secs * g_sample_rate); //definit le nombre de valeur dont on va avoir besoin
         //triger 
         }
-        if(g_stop_acquisition){
+        if(g_trigger_mode){
             total_secs= BUFFER_TRIGGER / g_sample_rate ;
             secs_per_div = total_secs/NDIV_X ;
         }
@@ -333,7 +318,7 @@ int display2() {
 
         if (!paused) {
 
-            //pthread_mutex_lock(&g_mutex);                      // permet de proteger les données le temps de la capture
+            
             long wi = g_write_index; 
                                      // la ou nous somme actuellement dans l'acquisition
             // Copie des `samples_needed` derniers samples
@@ -348,7 +333,7 @@ int display2() {
                     snap_count++;
                 }
             }
-            //pthread_mutex_unlock(&g_mutex);
+          
         }   
         
         
@@ -456,7 +441,7 @@ int display2() {
                 }
             }
             // TRIGGER
-            if (g_stop_acquisition) {
+            if (g_trigger_mode) {
                 SDL_Color yellow = {255, 200, 0, 255};
                 SDL_Surface *sp = TTF_RenderUTF8_Blended(font, "[ TRIGGER ]", yellow);
                 if (sp) {
@@ -485,7 +470,7 @@ int display2() {
         // ── Tracé du signal ──────────────────────────────────────
         // On mappe snap_count samples sur plot_w pixels
         SDL_SetRenderDrawColor(renderer, 50, 220, 50, 255);  // vert oscilloscope
-        if(!g_stop_acquisition){
+        if(!g_trigger_mode){
         if (snap_count >= 2) {
 
             
@@ -527,7 +512,7 @@ int display2() {
                     y2 = plot_top;
                 if (y2 > plot_top + plot_h) 
                     y2 = plot_top + plot_h;
-                if(snap_count > plot_w) {
+                if(snap_count > plot_w) {                     // Choix entre methode min max et decimation
                 SDL_RenderDrawLine(renderer,                  // on incremente simple px pour le tracer comme on a deja definit le nombre de pixel a affiché
                     ox + px,     y1,                            
                     ox + px , y2);
@@ -536,8 +521,8 @@ int display2() {
             }}
 
         }}
-        if(g_stop_acquisition){
-           // pthread_mutex_lock(&g_mutex);
+        if(g_trigger_mode){
+           
             for (int px = 0; px < plot_w - 1; px++) {
                 // Index dans snap proportionnel à px        on prends la partie entiere pour avoir l'index dans le buffer de la snapshot
                 int i1 = (int)((double) px      * (BUFFER_TRIGGER -1)) / (plot_w - 1) ;       // pour l'instant on va prendre des point a intervalle regulier proportionnellement
@@ -587,30 +572,21 @@ int display2() {
                     int ty = oy;               // haut de la zone de tracé
 
                     SDL_SetRenderDrawColor(renderer, 255, 255, 0, 255); // jaune
-
-                  for(int i = 0; i < 10; i++) {
-                    SDL_RenderDrawLine(
-                    renderer,
-                    tx - i,
-                    ty + i,
-                    tx + i,
-                    ty + i
-                    );
-}               
+                   // Affichage du marqueur de trigger     
+                    for(int i = 0; i < 10; i++) {
+                        SDL_RenderDrawLine(renderer, tx - i, ty + i, tx + i, ty + i );
+                    }               
                 }
                 
-                if(BUFFER_TRIGGER > plot_w) {
-                SDL_RenderDrawLine(renderer,                  // on incremente simple px pour le tracer comme on a deja definit le nombre de pixel a affiché
-                    ox + px,     y1,                            
-                    ox + px , y2);
-
-        } else{
-                SDL_RenderDrawLine(renderer , ox+ px , y1 , ox +px +1 , y2);
+                if(BUFFER_TRIGGER > plot_w) { // on incremente simple px pour le tracer comme on a deja definit le nombre de pixel a affiché
+                    SDL_RenderDrawLine(renderer, ox + px, y1 , ox + px , y2);                          
+                    
+                } else{
+                    SDL_RenderDrawLine(renderer , ox+ px , y1 , ox + px +1 , y2);
         
         }}
     
-    //
-    // pthread_mutex_unlock(&g_mutex);
+    
 }
 
         // ── Curseurs différentiels ─────────────────────────────
@@ -664,33 +640,33 @@ int display2() {
                 int px2 = cur2_x - ox;
 
               int i1, i2;
-            if (g_stop_acquisition) {
+            if (g_trigger_mode) {
                 i1 = (int)((double)px1 / (plot_w - 1) * (BUFFER_TRIGGER - 1));
                 i2 = (int)((double)px2 / (plot_w - 1) * (BUFFER_TRIGGER - 1));
-            if (i1 < 0) 
-                i1 = 0;
-            if (i1 >= BUFFER_TRIGGER) 
-                i1 = BUFFER_TRIGGER - 1;
-            if (i2 < 0) 
-                i2 = 0;
-            if (i2 >= BUFFER_TRIGGER) 
-                i2 = BUFFER_TRIGGER - 1;
-            v1 = adc_to_volts(trig[i1]);
-            v2 = adc_to_volts(trig[i2]);
-        } else {
-            i1 = (int)((double)px1 / (plot_w - 1) * (snap_count - 1));
-            i2 = (int)((double)px2 / (plot_w - 1) * (snap_count - 1));
-        if (i1 < 0) 
-            i1 = 0;
-        if (snap_count > 0 && i1 >= snap_count) 
-            i1 = snap_count - 1;
-        if (i2 < 0) 
-            i2 = 0;
-        if (snap_count > 0 && i2 >= snap_count) 
-            i2 = snap_count - 1;
-        v1 = adc_to_volts(snap[i1]);
-        v2 = adc_to_volts(snap[i2]);
-}
+                if (i1 < 0) 
+                    i1 = 0;
+                if (i1 >= BUFFER_TRIGGER) 
+                    i1 = BUFFER_TRIGGER - 1;
+                if (i2 < 0) 
+                    i2 = 0;
+                if (i2 >= BUFFER_TRIGGER) 
+                    i2 = BUFFER_TRIGGER - 1;
+                v1 = adc_to_volts(trig[i1]);
+                v2 = adc_to_volts(trig[i2]);
+            } else {
+                i1 = (int)((double)px1 / (plot_w - 1) * (snap_count - 1));
+                i2 = (int)((double)px2 / (plot_w - 1) * (snap_count - 1));
+                if (i1 < 0) 
+                    i1 = 0;
+                if (snap_count > 0 && i1 >= snap_count) 
+                    i1 = snap_count - 1;
+                if (i2 < 0) 
+                    i2 = 0;
+                if (snap_count > 0 && i2 >= snap_count) 
+                    i2 = snap_count - 1;
+                v1 = adc_to_volts(snap[i1]);
+                v2 = adc_to_volts(snap[i2]);
+            }
                 double dv = v2 - v1;
 
                 char dt_str[32], dv_str[32], f_str[32];
@@ -730,7 +706,8 @@ int display2() {
                     SDL_DestroyTexture(td);
                     SDL_FreeSurface(sd);
                 }
-            }        }
+            }        
+        }
 
         // Curseur de souris dynamique
         int mx, my;

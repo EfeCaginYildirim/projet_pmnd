@@ -10,14 +10,10 @@ find_package(SDL2_ttf REQUIRED CONFIG)
 # Liste exacte et propre de nos fichiers sources actuels
 add_executable(Projet-PMND 
         main.c
-        Traitement.c
-        Traitement.h
         Serie.c
         Serie.h
-        display-2.c
-        display-2.h
-        display-3.c
-        display-3.h
+        display.c
+        display.h
 )
 
 # Liaison avec les bibliothèques (SDL2, Textes et Maths avec 'm')
