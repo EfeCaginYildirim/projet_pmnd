@@ -3,7 +3,11 @@
 #include <pthread.h>
 #include <stdlib.h>
 #include "Serie.h"
-#include "display.h"
+//#include "display.h"
+#include "display2.h"
+#include "model.h"
+#include "view.h"
+
 
 
 
@@ -126,7 +130,7 @@ int main() {
     
     // Pour l'affichage, on peut soit créer un thread, soit l'appeler en direct
     // Pour l'instant la boucle display() de Enzo , donc on l'appelle à la fin , il suffira si on veut après de le mettre en declaration thhread 
-    display(); 
+    display2(); 
 
     g_running = 0;
     pthread_join(th_acq, NULL);

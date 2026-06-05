@@ -12,8 +12,15 @@ add_executable(Projet-PMND
         main.c
         Serie.c
         Serie.h
-        display.c
-        display.h
+        controller.c
+        controller.h
+        model.c
+        model.h
+        view.c
+        view.h
+        display2.c
+        display2.h
+
 )
 
 # Liaison avec les bibliothèques (SDL2, Textes et Maths avec 'm')
