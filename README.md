@@ -79,11 +79,11 @@ sync
 ### Sous macOS
 1. La carte est montée automatiquement dans le dossier `/Volumes/`.
 2. Exécutez la commande :
-   ```bash
+```bash
    cp tools/energie.bin /Volumes/NODE_F446RE/
 sync
    ```
-
+   
 ### Sous Windows
 1. Ouvrez l'Explorateur de fichiers. La carte apparaîtra comme une clé USB nommée `NODE_F446RE`.
 2. Faites un glisser-déposer du fichier `energie.bin` à l'intérieur de ce lecteur.
