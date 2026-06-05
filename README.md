@@ -1,6 +1,11 @@
 # Oscilloscope Numérique Temps Réel (PMND)
 
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white) ![STM32](https://img.shields.io/badge/STM32-03234B?style=for-the-badge&logo=stmicroelectronics&logoColor=white) ![SDL2](https://img.shields.io/badge/SDL2-171E26?style=for-the-badge&logo=libsdl&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white) 
+![STM32](https://img.shields.io/badge/STM32-03234B?style=for-the-badge&logo=stmicroelectronics&logoColor=white) 
+![SDL2](https://img.shields.io/badge/SDL2-171E26?style=for-the-badge&logo=libsdl&logoColor=white) 
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)!
+![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white)
 
 Ce projet est un oscilloscope numérique haute performance développé en C. Il permet l'acquisition, l'affichage en temps réel et la sauvegarde d'un signal analogique à une fréquence d'échantillonnage de 50 kHz.
 
@@ -57,30 +62,33 @@ Si votre système assigne un port non standard, vous pouvez le spécifier manuel
 
 ## 4. Flashage de la carte STM32
 
-Pour déployer le programme sur la carte STM32 sans environnement de développement lourd, nous fournissons un fichier binaire exécutable (`energie.bin`).
+Pour déployer le programme sur la carte STM32 sans environnement de développement lourd, utilisez le fichier binaire exécutable (`energie.bin`) situé dans le dossier `tools/`.
 
-Branchez la carte STM32 Nucleo à votre ordinateur via USB, puis suivez la méthode correspondant à votre système d'exploitation :
+*Note : Les commandes ci-dessous supposent que vous êtes à la racine du projet. Si vous êtes déjà dans le dossier `tools/`, retirez simplement le préfixe `tools/` des chemins de fichiers.*
+
+Branchez la carte STM32 Nucleo à votre ordinateur via USB, puis suivez la méthode correspondant à votre système :
 
 ### Sous Linux
 1. Repérez le point de montage de la carte (généralement dans `/media/$USER/NODE_F446RE/`).
-2. Ouvrez un terminal, placez-vous dans le dossier contenant le binaire, et copiez-le en forçant la synchronisation mémoire :
-   ```bash
-   cp energie.bin /media/$USER/NODE_F446RE/
-   sync
+2. Depuis la racine du projet, copiez le fichier en forçant la synchronisation mémoire :
+```bash
+cp tools/energie.bin /media/$USER/NODE_F446RE/
+sync
    ```
 
 ### Sous macOS
 1. La carte est montée automatiquement dans le dossier `/Volumes/`.
 2. Exécutez la commande :
    ```bash
-   cp energie.bin /Volumes/NODE_F446RE/
-   sync
+   cp tools/energie.bin /Volumes/NODE_F446RE/
+sync
    ```
 
 ### Sous Windows
 1. Ouvrez l'Explorateur de fichiers. La carte apparaîtra comme une clé USB nommée `NODE_F446RE`.
 2. Faites un glisser-déposer du fichier `energie.bin` à l'intérieur de ce lecteur.
 3. Attendez que la LED de la carte cesse de clignoter.
+
 
 ## 5. Dépannage et Debug (Pour aller plus loin)
 
@@ -111,7 +119,7 @@ Si vous souhaitez observer les valeurs décimales brutes reçues par le PC en te
 | Molette souris 	| Changer la base de temps 				|
 | Shift + Molette 	| Changer l'échelle Y 					|
 | `S` 			| Quitter l'application 				|
-|-----------------------|-------------------------------------------------------|
+
 
 ### Déconnexion de la carte
 Si la carte STM32 est débranchée pendant l'utilisation, l'application s'arrête. Pour reprendre l'acquisition, rebranchez la carte puis relancez :
