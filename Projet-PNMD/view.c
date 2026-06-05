@@ -1,6 +1,11 @@
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
+/**
+ * @file view.c
+ * @brief Implémentation du rendu graphique SDL2 pour l'oscilloscope.
+ */
+
 #include "view.h"
 #include "model.h"
 

@@ -1,3 +1,8 @@
+/**
+ * @file controller.c
+ * @brief Implémentation de la gestion des événements SDL (clavier, souris) pour l'oscilloscope.
+ */
+
 #include <string.h>
 #include <stdlib.h>
 #include <math.h>

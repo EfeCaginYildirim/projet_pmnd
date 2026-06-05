@@ -1,0 +1,307 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Projet PNMD - Mesure Énergie:  Fichier source de model.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Projet PNMD - Mesure Énergie<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Oscilloscope numérique temps réel avec acquisition STM32 et affichage SDL2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('model_8c_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">model.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="model_8c.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;string.h&gt;</span><span class="comment"></span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * @file model.c</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> * @brief Implémentation du modèle de l&#39;oscilloscope et de ses mises à jour.</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="model_8h.html">model.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">// Bases de temps disponibles (secondes par division)</span></div>
+<div class="foldopen" id="foldopen00012" data-start="{" data-end="};">
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="model_8c.html#a5e462a9a79296a50e70913321142c896">   12</a></span><span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="model_8c.html#a5e462a9a79296a50e70913321142c896">TIME_BASES</a>[] = {</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    0.000001,</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    0.000002,</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    0.000005,</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    0.000010,</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    0.000020,</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    0.000050,</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    0.000100,</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    0.000200,</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    0.000500,</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    0.001000,</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    0.002000,</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    0.005000,</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    0.010000,</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    0.020000,</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    0.050000,</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    0.100000,</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    0.200000,</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    0.500000,</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    1.000000,</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    2.000000,</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    5.000000</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>};</div>
+</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">// Échelles Y disponibles (Volts par division)</span></div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="};">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="model_8c.html#a3fde19f1f169f317318518afa51be2dd">   37</a></span><span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="model_8c.html#a3fde19f1f169f317318518afa51be2dd">VOLT_SCALES</a>[] = {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    0.01, 0.02, 0.05,</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    0.1,  0.2,  0.5,</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    1.0,  2.0,  5.0</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>};</div>
+</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="}">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="display2_8h.html#a59723f3c57a84f85bb8f3c6531b84e8d">   43</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="model_8c.html#a59723f3c57a84f85bb8f3c6531b84e8d">adc_to_volts</a>(<span class="keywordtype">int</span> raw) {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordflow">return</span> raw * 3.3 / 4095.0;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>}</div>
+</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="}">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="model_8c.html#ad734c0b6d3a757ea1bd2c95d0a1a1745">   47</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="model_8c.html#ad734c0b6d3a757ea1bd2c95d0a1a1745">format_timebase</a>(<span class="keywordtype">char</span> *out, <span class="keywordtype">size_t</span> sz, <span class="keywordtype">double</span> secs_per_div) {</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">if</span> (secs_per_div &gt;= 1.0)</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        snprintf(out, sz, <span class="stringliteral">&quot;%.0f s/div&quot;</span>, secs_per_div);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (secs_per_div &gt;= 0.001)</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        snprintf(out, sz, <span class="stringliteral">&quot;%.0f ms/div&quot;</span>, secs_per_div * 1000.0);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        snprintf(out, sz, <span class="stringliteral">&quot;%.0f µs/div&quot;</span>, secs_per_div * 1e6);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>}</div>
+</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="}">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="model_8c.html#ad78d14e6f9a7ae0ae063a98d2ac9b1a5">   56</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="model_8c.html#ad78d14e6f9a7ae0ae063a98d2ac9b1a5">model_init</a>(<a class="code hl_struct" href="struct_osc_model.html">OscModel</a> *m) {</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a422048c88d453510867f7339a418ee11">tb_index</a>       = 9;   <span class="comment">// 1 ms/div</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#ae8d906bf0b88fc7e71edacd0b46adf30">vs_index</a>       = 6;   <span class="comment">// 1 V/div</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a00fec0ce6d7cf195607907cbebe31f99">paused</a>         = 0;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#ab9909deca10c9fc007d6c6afc1fbc604">diff_mode</a>      = 0;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a77c226785a0445201f32195baea6cd8c">cur1_x</a>         = -1;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#aa271b1aa6b199a86f71c77ffc11ae8b1">cur2_x</a>         = -1;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#adb9198d7ec44f1877c022f8d9d4fc304">cur1_dragging</a>  = 0;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a643b473f111b5138b7946d2fb21b53be">cur2_dragging</a>  = 0;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a6087f2651ce7c73dfa1b64dbcf17f52c">snap</a>           = malloc(<span class="keyword">sizeof</span>(<span class="keywordtype">int</span>) * <a class="code hl_define" href="display2_8h.html#afa7b7638d0ac972327d9fadc93db9802">TAILLE_BUFFER</a>);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a6015022dbb7e885f28ea79f87e9f60d3">snap_count</a>     = 0;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a50ea23eb80bb5eab965ee507b60fff6a">snap_write_index</a> = 0;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    strncpy(m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a9054582591e799754af4ad6b7b31ff25">seuil_str</a>, <span class="stringliteral">&quot;2.00&quot;</span>, <span class="keyword">sizeof</span>(m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a9054582591e799754af4ad6b7b31ff25">seuil_str</a>));</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a1f96ad1bb9f2b80582aa40002c8c3a09">seuil_editing</a>  = 0;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a43cf3d018dc9ceab5a767060f1b5ad88">running</a>        = 1;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="comment">// Géométrie initialisée à zéro, sera mise à jour à chaque frame</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a303c8e9bd5a86f501f316b32f235a9d0">ox</a> = 0; m-&gt;<a class="code hl_variable" href="struct_osc_model.html#af4ea89179367172557ed6ece3024bf10">oy</a> = 0;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a4d47b11c1eaf887d8c8942eba3c2d21a">plot_w</a> = 0; m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a16d17377b1f651a863838ac8d11e33b6">plot_h</a> = 0; m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a283217e9d42be9ecc34771c10884043e">plot_top</a> = 0;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>}</div>
+</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="foldopen" id="foldopen00077" data-start="{" data-end="}">
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="model_8c.html#ad2147a365a7e5b61b0d8325521e5ec54">   77</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="model_8c.html#ad2147a365a7e5b61b0d8325521e5ec54">model_update_geometry</a>(<a class="code hl_struct" href="struct_osc_model.html">OscModel</a> *m, <span class="keywordtype">int</span> width, <span class="keywordtype">int</span> height) {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a303c8e9bd5a86f501f316b32f235a9d0">ox</a>       = 80;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#af4ea89179367172557ed6ece3024bf10">oy</a>       = height / 2;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a4d47b11c1eaf887d8c8942eba3c2d21a">plot_w</a>   = width - m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a303c8e9bd5a86f501f316b32f235a9d0">ox</a> - 40;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a16d17377b1f651a863838ac8d11e33b6">plot_h</a>   = height - 80;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a283217e9d42be9ecc34771c10884043e">plot_top</a> = m-&gt;<a class="code hl_variable" href="struct_osc_model.html#af4ea89179367172557ed6ece3024bf10">oy</a> - m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a16d17377b1f651a863838ac8d11e33b6">plot_h</a> / 2;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    SDL_Rect box = {m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a303c8e9bd5a86f501f316b32f235a9d0">ox</a> + 300, 10, 80, 20};</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#ae497f337afb91146f062a686bf677f42">seuil_box</a> = box;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>}</div>
+</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="foldopen" id="foldopen00087" data-start="{" data-end="}">
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="model_8c.html#a8ebce2eabbe639832f44158b0d994fec">   87</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="model_8c.html#a8ebce2eabbe639832f44158b0d994fec">model_update_timings</a>(<a class="code hl_struct" href="struct_osc_model.html">OscModel</a> *m) {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordflow">if</span> (!g_trigger_mode) {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        m-&gt;<a class="code hl_variable" href="struct_osc_model.html#ade695a758871d85dba1b9fcc292a997d">secs_per_div</a>   = <a class="code hl_variable" href="model_8c.html#a5e462a9a79296a50e70913321142c896">TIME_BASES</a>[m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a422048c88d453510867f7339a418ee11">tb_index</a>];</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a1465fdb1168aa8b432b2c87b1e7d24a6">total_secs</a>     = m-&gt;<a class="code hl_variable" href="struct_osc_model.html#ade695a758871d85dba1b9fcc292a997d">secs_per_div</a> * <a class="code hl_define" href="model_8h.html#ada93e547899634759e8fa27e883f44b6">NDIV_X</a>;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        m-&gt;<a class="code hl_variable" href="struct_osc_model.html#ad26fb79ae4bd41bde271d476a03de36a">samples_needed</a> = (int)(m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a1465fdb1168aa8b432b2c87b1e7d24a6">total_secs</a> * g_sample_rate);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a1465fdb1168aa8b432b2c87b1e7d24a6">total_secs</a>     = <a class="code hl_define" href="display2_8h.html#aa07c238cb68a218781f232ff55d52664">BUFFER_TRIGGER</a> / g_sample_rate;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        m-&gt;<a class="code hl_variable" href="struct_osc_model.html#ade695a758871d85dba1b9fcc292a997d">secs_per_div</a>   = m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a1465fdb1168aa8b432b2c87b1e7d24a6">total_secs</a> / <a class="code hl_define" href="model_8h.html#ada93e547899634759e8fa27e883f44b6">NDIV_X</a>;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordflow">if</span> (m-&gt;<a class="code hl_variable" href="struct_osc_model.html#ad26fb79ae4bd41bde271d476a03de36a">samples_needed</a> &lt; 2)             m-&gt;<a class="code hl_variable" href="struct_osc_model.html#ad26fb79ae4bd41bde271d476a03de36a">samples_needed</a> = 2;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordflow">if</span> (m-&gt;<a class="code hl_variable" href="struct_osc_model.html#ad26fb79ae4bd41bde271d476a03de36a">samples_needed</a> &gt; <a class="code hl_define" href="display2_8h.html#afa7b7638d0ac972327d9fadc93db9802">TAILLE_BUFFER</a>) m-&gt;<a class="code hl_variable" href="struct_osc_model.html#ad26fb79ae4bd41bde271d476a03de36a">samples_needed</a> = <a class="code hl_define" href="display2_8h.html#afa7b7638d0ac972327d9fadc93db9802">TAILLE_BUFFER</a>;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>}</div>
+</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="foldopen" id="foldopen00101" data-start="{" data-end="}">
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="model_8c.html#a6703d9f91c0e3161ff7af5e24020f8cd">  101</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="model_8c.html#a6703d9f91c0e3161ff7af5e24020f8cd">model_update_snapshot</a>(<a class="code hl_struct" href="struct_osc_model.html">OscModel</a> *m) {</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordflow">if</span> (m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a00fec0ce6d7cf195607907cbebe31f99">paused</a>) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordtype">long</span> wi = g_write_index;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a6015022dbb7e885f28ea79f87e9f60d3">snap_count</a> = 0;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; m-&gt;<a class="code hl_variable" href="struct_osc_model.html#ad26fb79ae4bd41bde271d476a03de36a">samples_needed</a>; i++) {</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        <span class="keywordtype">long</span> idx = wi - m-&gt;<a class="code hl_variable" href="struct_osc_model.html#ad26fb79ae4bd41bde271d476a03de36a">samples_needed</a> + i;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <span class="keywordflow">if</span> (idx &lt; 0) {</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>            m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a6087f2651ce7c73dfa1b64dbcf17f52c">snap</a>[m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a6015022dbb7e885f28ea79f87e9f60d3">snap_count</a>] = 0;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>            m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a6087f2651ce7c73dfa1b64dbcf17f52c">snap</a>[m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a6015022dbb7e885f28ea79f87e9f60d3">snap_count</a>] = g_buffer[idx % <a class="code hl_define" href="display2_8h.html#afa7b7638d0ac972327d9fadc93db9802">TAILLE_BUFFER</a>];</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        }</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a6015022dbb7e885f28ea79f87e9f60d3">snap_count</a>++;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    }</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>}</div>
+</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+<div class="foldopen" id="foldopen00117" data-start="{" data-end="}">
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="model_8c.html#ac9f3e9cbef0b166b44a5b74c8262f3a4">  117</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="model_8c.html#ac9f3e9cbef0b166b44a5b74c8262f3a4">model_free</a>(<a class="code hl_struct" href="struct_osc_model.html">OscModel</a> *m) {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    free(m-&gt;<a class="code hl_variable" href="struct_osc_model.html#a6087f2651ce7c73dfa1b64dbcf17f52c">snap</a>);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>}</div>
+</div>
+<div class="ttc" id="adisplay2_8h_html_aa07c238cb68a218781f232ff55d52664"><div class="ttname"><a href="display2_8h.html#aa07c238cb68a218781f232ff55d52664">BUFFER_TRIGGER</a></div><div class="ttdeci">#define BUFFER_TRIGGER</div><div class="ttdef"><b>Definition</b> <a href="display2_8h_source.html#l00013">display2.h:13</a></div></div>
+<div class="ttc" id="adisplay2_8h_html_afa7b7638d0ac972327d9fadc93db9802"><div class="ttname"><a href="display2_8h.html#afa7b7638d0ac972327d9fadc93db9802">TAILLE_BUFFER</a></div><div class="ttdeci">#define TAILLE_BUFFER</div><div class="ttdef"><b>Definition</b> <a href="display2_8h_source.html#l00010">display2.h:10</a></div></div>
+<div class="ttc" id="amodel_8c_html_a3fde19f1f169f317318518afa51be2dd"><div class="ttname"><a href="model_8c.html#a3fde19f1f169f317318518afa51be2dd">VOLT_SCALES</a></div><div class="ttdeci">const double VOLT_SCALES[]</div><div class="ttdoc">Échelles Y disponibles (Volts par division).</div><div class="ttdef"><b>Definition</b> <a href="#l00037">model.c:37</a></div></div>
+<div class="ttc" id="amodel_8c_html_a59723f3c57a84f85bb8f3c6531b84e8d"><div class="ttname"><a href="model_8c.html#a59723f3c57a84f85bb8f3c6531b84e8d">adc_to_volts</a></div><div class="ttdeci">double adc_to_volts(int raw)</div><div class="ttdoc">Convertit une valeur brute de l&#39;ADC en tension (Volts).</div><div class="ttdef"><b>Definition</b> <a href="#l00043">model.c:43</a></div></div>
+<div class="ttc" id="amodel_8c_html_a5e462a9a79296a50e70913321142c896"><div class="ttname"><a href="model_8c.html#a5e462a9a79296a50e70913321142c896">TIME_BASES</a></div><div class="ttdeci">const double TIME_BASES[]</div><div class="ttdoc">Bases de temps disponibles (secondes par division).</div><div class="ttdef"><b>Definition</b> <a href="#l00012">model.c:12</a></div></div>
+<div class="ttc" id="amodel_8c_html_a6703d9f91c0e3161ff7af5e24020f8cd"><div class="ttname"><a href="model_8c.html#a6703d9f91c0e3161ff7af5e24020f8cd">model_update_snapshot</a></div><div class="ttdeci">void model_update_snapshot(OscModel *m)</div><div class="ttdoc">Met à jour le snapshot local à partir du buffer global partagé.</div><div class="ttdef"><b>Definition</b> <a href="#l00101">model.c:101</a></div></div>
+<div class="ttc" id="amodel_8c_html_a8ebce2eabbe639832f44158b0d994fec"><div class="ttname"><a href="model_8c.html#a8ebce2eabbe639832f44158b0d994fec">model_update_timings</a></div><div class="ttdeci">void model_update_timings(OscModel *m)</div><div class="ttdoc">Met à jour les grandeurs temporelles (secs_per_div, etc.) selon la configuration.</div><div class="ttdef"><b>Definition</b> <a href="#l00087">model.c:87</a></div></div>
+<div class="ttc" id="amodel_8c_html_ac9f3e9cbef0b166b44a5b74c8262f3a4"><div class="ttname"><a href="model_8c.html#ac9f3e9cbef0b166b44a5b74c8262f3a4">model_free</a></div><div class="ttdeci">void model_free(OscModel *m)</div><div class="ttdoc">Libère les ressources (mémoire dynamique) associées au modèle.</div><div class="ttdef"><b>Definition</b> <a href="#l00117">model.c:117</a></div></div>
+<div class="ttc" id="amodel_8c_html_ad2147a365a7e5b61b0d8325521e5ec54"><div class="ttname"><a href="model_8c.html#ad2147a365a7e5b61b0d8325521e5ec54">model_update_geometry</a></div><div class="ttdeci">void model_update_geometry(OscModel *m, int width, int height)</div><div class="ttdoc">Met à jour la géométrie du tracé en fonction de la taille de la fenêtre.</div><div class="ttdef"><b>Definition</b> <a href="#l00077">model.c:77</a></div></div>
+<div class="ttc" id="amodel_8c_html_ad734c0b6d3a757ea1bd2c95d0a1a1745"><div class="ttname"><a href="model_8c.html#ad734c0b6d3a757ea1bd2c95d0a1a1745">format_timebase</a></div><div class="ttdeci">void format_timebase(char *out, size_t sz, double secs_per_div)</div><div class="ttdoc">Formate une durée de manière lisible (ms, µs, etc.).</div><div class="ttdef"><b>Definition</b> <a href="#l00047">model.c:47</a></div></div>
+<div class="ttc" id="amodel_8c_html_ad78d14e6f9a7ae0ae063a98d2ac9b1a5"><div class="ttname"><a href="model_8c.html#ad78d14e6f9a7ae0ae063a98d2ac9b1a5">model_init</a></div><div class="ttdeci">void model_init(OscModel *m)</div><div class="ttdoc">Initialise le modèle de l&#39;oscilloscope avec ses valeurs par défaut.</div><div class="ttdef"><b>Definition</b> <a href="#l00056">model.c:56</a></div></div>
+<div class="ttc" id="amodel_8h_html"><div class="ttname"><a href="model_8h.html">model.h</a></div><div class="ttdoc">Définitions et structures de données pour le modèle de l&#39;oscilloscope.</div></div>
+<div class="ttc" id="amodel_8h_html_ada93e547899634759e8fa27e883f44b6"><div class="ttname"><a href="model_8h.html#ada93e547899634759e8fa27e883f44b6">NDIV_X</a></div><div class="ttdeci">#define NDIV_X</div><div class="ttdoc">Nombre de divisions horizontales sur la grille.</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00029">model.h:29</a></div></div>
+<div class="ttc" id="astruct_osc_model_html"><div class="ttname"><a href="struct_osc_model.html">OscModel</a></div><div class="ttdoc">État complet de l&#39;oscilloscope.</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00054">model.h:54</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a00fec0ce6d7cf195607907cbebe31f99"><div class="ttname"><a href="struct_osc_model.html#a00fec0ce6d7cf195607907cbebe31f99">OscModel::paused</a></div><div class="ttdeci">int paused</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00058">model.h:58</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a1465fdb1168aa8b432b2c87b1e7d24a6"><div class="ttname"><a href="struct_osc_model.html#a1465fdb1168aa8b432b2c87b1e7d24a6">OscModel::total_secs</a></div><div class="ttdeci">double total_secs</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00078">model.h:78</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a16d17377b1f651a863838ac8d11e33b6"><div class="ttname"><a href="struct_osc_model.html#a16d17377b1f651a863838ac8d11e33b6">OscModel::plot_h</a></div><div class="ttdeci">int plot_h</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00085">model.h:85</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a1f96ad1bb9f2b80582aa40002c8c3a09"><div class="ttname"><a href="struct_osc_model.html#a1f96ad1bb9f2b80582aa40002c8c3a09">OscModel::seuil_editing</a></div><div class="ttdeci">int seuil_editing</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00074">model.h:74</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a283217e9d42be9ecc34771c10884043e"><div class="ttname"><a href="struct_osc_model.html#a283217e9d42be9ecc34771c10884043e">OscModel::plot_top</a></div><div class="ttdeci">int plot_top</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00086">model.h:86</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a303c8e9bd5a86f501f316b32f235a9d0"><div class="ttname"><a href="struct_osc_model.html#a303c8e9bd5a86f501f316b32f235a9d0">OscModel::ox</a></div><div class="ttdeci">int ox</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00082">model.h:82</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a422048c88d453510867f7339a418ee11"><div class="ttname"><a href="struct_osc_model.html#a422048c88d453510867f7339a418ee11">OscModel::tb_index</a></div><div class="ttdeci">int tb_index</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00056">model.h:56</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a43cf3d018dc9ceab5a767060f1b5ad88"><div class="ttname"><a href="struct_osc_model.html#a43cf3d018dc9ceab5a767060f1b5ad88">OscModel::running</a></div><div class="ttdeci">int running</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00090">model.h:90</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a4d47b11c1eaf887d8c8942eba3c2d21a"><div class="ttname"><a href="struct_osc_model.html#a4d47b11c1eaf887d8c8942eba3c2d21a">OscModel::plot_w</a></div><div class="ttdeci">int plot_w</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00084">model.h:84</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a50ea23eb80bb5eab965ee507b60fff6a"><div class="ttname"><a href="struct_osc_model.html#a50ea23eb80bb5eab965ee507b60fff6a">OscModel::snap_write_index</a></div><div class="ttdeci">long snap_write_index</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00070">model.h:70</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a6015022dbb7e885f28ea79f87e9f60d3"><div class="ttname"><a href="struct_osc_model.html#a6015022dbb7e885f28ea79f87e9f60d3">OscModel::snap_count</a></div><div class="ttdeci">int snap_count</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00069">model.h:69</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a6087f2651ce7c73dfa1b64dbcf17f52c"><div class="ttname"><a href="struct_osc_model.html#a6087f2651ce7c73dfa1b64dbcf17f52c">OscModel::snap</a></div><div class="ttdeci">int * snap</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00068">model.h:68</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a643b473f111b5138b7946d2fb21b53be"><div class="ttname"><a href="struct_osc_model.html#a643b473f111b5138b7946d2fb21b53be">OscModel::cur2_dragging</a></div><div class="ttdeci">int cur2_dragging</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00065">model.h:65</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a77c226785a0445201f32195baea6cd8c"><div class="ttname"><a href="struct_osc_model.html#a77c226785a0445201f32195baea6cd8c">OscModel::cur1_x</a></div><div class="ttdeci">int cur1_x</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00062">model.h:62</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_a9054582591e799754af4ad6b7b31ff25"><div class="ttname"><a href="struct_osc_model.html#a9054582591e799754af4ad6b7b31ff25">OscModel::seuil_str</a></div><div class="ttdeci">char seuil_str[16]</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00073">model.h:73</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_aa271b1aa6b199a86f71c77ffc11ae8b1"><div class="ttname"><a href="struct_osc_model.html#aa271b1aa6b199a86f71c77ffc11ae8b1">OscModel::cur2_x</a></div><div class="ttdeci">int cur2_x</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00063">model.h:63</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_ab9909deca10c9fc007d6c6afc1fbc604"><div class="ttname"><a href="struct_osc_model.html#ab9909deca10c9fc007d6c6afc1fbc604">OscModel::diff_mode</a></div><div class="ttdeci">int diff_mode</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00061">model.h:61</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_ad26fb79ae4bd41bde271d476a03de36a"><div class="ttname"><a href="struct_osc_model.html#ad26fb79ae4bd41bde271d476a03de36a">OscModel::samples_needed</a></div><div class="ttdeci">int samples_needed</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00079">model.h:79</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_adb9198d7ec44f1877c022f8d9d4fc304"><div class="ttname"><a href="struct_osc_model.html#adb9198d7ec44f1877c022f8d9d4fc304">OscModel::cur1_dragging</a></div><div class="ttdeci">int cur1_dragging</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00064">model.h:64</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_ade695a758871d85dba1b9fcc292a997d"><div class="ttname"><a href="struct_osc_model.html#ade695a758871d85dba1b9fcc292a997d">OscModel::secs_per_div</a></div><div class="ttdeci">double secs_per_div</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00077">model.h:77</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_ae497f337afb91146f062a686bf677f42"><div class="ttname"><a href="struct_osc_model.html#ae497f337afb91146f062a686bf677f42">OscModel::seuil_box</a></div><div class="ttdeci">SDL_Rect seuil_box</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00087">model.h:87</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_ae8d906bf0b88fc7e71edacd0b46adf30"><div class="ttname"><a href="struct_osc_model.html#ae8d906bf0b88fc7e71edacd0b46adf30">OscModel::vs_index</a></div><div class="ttdeci">int vs_index</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00057">model.h:57</a></div></div>
+<div class="ttc" id="astruct_osc_model_html_af4ea89179367172557ed6ece3024bf10"><div class="ttname"><a href="struct_osc_model.html#af4ea89179367172557ed6ece3024bf10">OscModel::oy</a></div><div class="ttdeci">int oy</div><div class="ttdef"><b>Definition</b> <a href="model_8h_source.html#l00083">model.h:83</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="model_8c.html">model.c</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

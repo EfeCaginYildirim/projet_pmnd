@@ -1,3 +1,8 @@
+/**
+ * @file display2.c
+ * @brief Implémentation de la boucle principale d'affichage SDL2.
+ */
+
 #include <SDL.h>
 #include <SDL_ttf.h>
 #include <stdio.h>

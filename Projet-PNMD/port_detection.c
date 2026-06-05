@@ -1,4 +1,9 @@
-#include "port_detection.h" 
+/**
+ * @file port_detection.c
+ * @brief Implémentation de la détection automatique du port série.
+ */
+
+#include "port_detection.h"
 #include <stdio.h>
 #include <string.h>
 

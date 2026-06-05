@@ -1,6 +1,11 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+/**
+ * @file model.c
+ * @brief Implémentation du modèle de l'oscilloscope et de ses mises à jour.
+ */
+
 #include "model.h"
 
 // Bases de temps disponibles (secondes par division)

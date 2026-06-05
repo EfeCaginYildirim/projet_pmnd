@@ -1,3 +1,8 @@
+/**
+ * @file main.c
+ * @brief Point d'entrée principal de l'application oscilloscope, gestion du thread d'acquisition série.
+ */
+
 #include <stdio.h>
 #include <unistd.h>
 #include <pthread.h>

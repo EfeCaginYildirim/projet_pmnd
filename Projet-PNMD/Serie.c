@@ -1,3 +1,10 @@
+/**
+ * @file Serie.c
+ * @brief Implémentation de la gestion de la communication série (Windows et Linux/macOS).
+ * @author enzoa
+ * @date 31/03/2026
+ */
+
 #include "Serie.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -131,6 +138,9 @@ int init_liaison_serie(const char * port) {
     tcgetattr(fd_serial, &tty);
 
     // Configuration à 1 000 000 Bauds (vitesse cible du protocole binaire)
+#ifndef B1000000
+#define B1000000 1000000
+#endif
     cfsetospeed(&tty, B1000000);
     cfsetispeed(&tty, B1000000);
     
