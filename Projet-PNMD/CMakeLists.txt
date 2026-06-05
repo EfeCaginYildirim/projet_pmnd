@@ -20,6 +20,8 @@ add_executable(Projet-PMND
         view.h
         display2.c
         display2.h
+        port_detection.c
+        port_detection.h
 
 )
 

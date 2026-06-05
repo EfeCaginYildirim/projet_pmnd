@@ -5,7 +5,7 @@
 #ifndef UNTITLED3_SERIE_H
 #define UNTITLED3_SERIE_H
 
-int init_liaison_serie(); // Ouvre et configure (à appeler dans le main)
+int init_liaison_serie(const char *port); // Ouvre et configure (à appeler dans le main)
 int lire_valeur_serie();  // Lit une valeur (à appeler dans ton thread STM32)
 void fermer_liaison_serie(); // Ferme le port proprement
 

@@ -2,8 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
 #include <stdint.h>
+#include <math.h>
 
 // =========================================================================
 // ========================= VERSION WINDOWS ===============================
@@ -12,8 +12,97 @@
 
 #include <windows.h>
 
-static HANDLE hSerial; // Variable globale cachée dans ce fichier
+static HANDLE hSerial = INVALID_HANDLE_VALUE; // Variable globale cachée dans ce fichier
+static int  fake_mode   = 0;
+static long fake_count  = 0;
 
+int init_liaison_serie(const char * port) {
+    char win_port[64];
+    snprintf(win_port, sizeof(win_port), "\\\\.\\%s", port);
+
+    hSerial = CreateFile(win_port, GENERIC_READ | GENERIC_WRITE, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+
+    if (hSerial == INVALID_HANDLE_VALUE) {
+        printf("Port serie indisponible (%s) — MODE DEMO active (sinusoide 50 Hz).\n", port);
+        fake_mode = 1;
+        return 0; 
+    }
+
+    DCB dcbSerialParams = {0};
+    dcbSerialParams.DCBlength = sizeof(dcbSerialParams);
+    GetCommState(hSerial, &dcbSerialParams);
+
+    dcbSerialParams.BaudRate = 1000000;
+    dcbSerialParams.ByteSize = 8;
+    dcbSerialParams.StopBits = ONESTOPBIT;
+    dcbSerialParams.Parity   = NOPARITY;
+    SetCommState(hSerial, &dcbSerialParams);
+
+    COMMTIMEOUTS timeouts = {0};
+    timeouts.ReadIntervalTimeout = MAXDWORD;
+    SetCommTimeouts(hSerial, &timeouts);
+
+    printf("Port %s ouvert a 1 000 000 bauds !\n", port);
+    return 0;
+}
+
+void fermer_liaison_serie() {
+    if (!fake_mode && hSerial != INVALID_HANDLE_VALUE) CloseHandle(hSerial);
+}
+
+void envoyer_commande_serie(char cmd) {
+    if (fake_mode) return;
+    DWORD bytesWritten;
+    WriteFile(hSerial, &cmd, 1, &bytesWritten, NULL);
+}
+
+int lire_valeur_serie() {
+    if (fake_mode) {
+        double t = fake_count * 0.0001; 
+        double v = 1.65 + 1.4 * sin(2.0 * M_PI * 50.0 * t) * sin(2.0 * M_PI * 0.1 * t);  
+        int raw = (int)(v * 4095.0 / 3.3);
+        
+        if (raw < 0) raw = 0;
+        if (raw > 4095) raw = 4095;
+        
+        fake_count++;
+        Sleep(0); // Equivalent de usleep sous Windows
+        return raw;
+    }
+
+    static int echantillons_restants = 0;
+    uint16_t valeur_brute = 0;
+    DWORD bytesRead;
+
+    if (echantillons_restants == 0) {
+        uint8_t c1 = 0, c2 = 0;
+        while (1) {
+            ReadFile(hSerial, &c1, 1, &bytesRead, NULL);
+            if (bytesRead == 0) return -1;
+            if (c1 == 0xAA) {
+                ReadFile(hSerial, &c2, 1, &bytesRead, NULL);
+                if (bytesRead == 0) return -1;
+                if (c2 == 0xAA) {
+                    echantillons_restants = 50; 
+                    break;
+                }
+            }
+        }
+    }
+
+    if (echantillons_restants > 0) {
+        ReadFile(hSerial, &valeur_brute, 2, &bytesRead, NULL);
+        if (bytesRead == 2) {
+            echantillons_restants--;
+            return (int)valeur_brute; 
+        }
+        else if (bytesRead > 0) {
+            echantillons_restants = 0;
+            return -1;
+        }
+    }
+    return -1;
+}
 
 // =========================================================================
 // ===================== VERSION LINUX / macOS =============================
@@ -23,25 +112,13 @@ static HANDLE hSerial; // Variable globale cachée dans ce fichier
 #include <fcntl.h>
 #include <termios.h>
 #include <dirent.h>
-#include <math.h>
+#include <unistd.h>
 
 static int  fd_serial   = -1;  // L'équivalent du "HANDLE"
 static int  fake_mode   = 0;   // 1 = mode DÉMO (pas de STM32, sinusoïde générée)
 static long fake_count  = 0;   // compteur pour la sinusoïde
 
-#ifdef __APPLE__
-
-#endif
-
-int init_liaison_serie() {
-    char port[64];
-#ifdef __APPLE__
-    if (trouver_port_mac(port, sizeof(port)) != 0)
-        snprintf(port, sizeof(port), "/dev/tty.usbmodem"); 
-#else
-    snprintf(port, sizeof(port), "/dev/ttyACM0");
-#endif
-
+int init_liaison_serie(const char * port) {
     fd_serial = open(port, O_RDWR | O_NOCTTY | O_SYNC);
 
     if (fd_serial < 0) {
@@ -53,7 +130,7 @@ int init_liaison_serie() {
     struct termios tty;
     tcgetattr(fd_serial, &tty);
 
-    // Configuration à 500 000 Bauds (vitesse cible du protocole binaire)
+    // Configuration à 1 000 000 Bauds (vitesse cible du protocole binaire)
     cfsetospeed(&tty, B1000000);
     cfsetispeed(&tty, B1000000);
     
@@ -70,7 +147,7 @@ int init_liaison_serie() {
     tty.c_cflag &= ~CRTSCTS;
 
     tcsetattr(fd_serial, TCSANOW, &tty);
-    printf("Port %s ouvert à 500 000 bauds !\n", port);
+    printf("Port %s ouvert à 1 000 000 bauds !\n", port);
     return 0;
 }
 
@@ -122,7 +199,8 @@ int lire_valeur_serie() {
         int n = read(fd_serial, &valeur_brute, 2);
         if (n == 2) {
             echantillons_restants--;
-            printf("%d \n",valeur_brute);
+            //==== Décommentez la ligne dessous pour afficher les valeurs brutes dans le terminal : peut être utile pour débugger ======
+            //printf("%d \n",valeur_brute);
             return (int)valeur_brute; // Succès !
         }
         else if (n > 0) {
@@ -137,6 +215,5 @@ int lire_valeur_serie() {
     // on quitte SANS remettre echantillons_restants à 0.
     return -1;
 }
-
 
 #endif

@@ -2,21 +2,20 @@
 #include <unistd.h>
 #include <pthread.h>
 #include <stdlib.h>
+#include <string.h>
+
 #include "Serie.h"
 //#include "display.h"
 #include "display2.h"
 #include "model.h"
 #include "view.h"
-
-
-
-
+#include "port_detection.h" // Corrigé : detecion -> detection
 
 
 // ====================================================================
 // LE COFFRE-FORT (Variables globales)
 // ====================================================================
-pthread_mutex_t g_mutex = PTHREAD_MUTEX_INITIALIZER; 
+//pthread_mutex_t g_mutex = PTHREAD_MUTEX_INITIALIZER; 
 
 int  g_buffer[TAILLE_BUFFER];
 long g_write_index = 0;   // L'index ABSOLU (il ne revient jamais à 0)
@@ -56,7 +55,7 @@ void *acquisition_stm32(void *arg) {
             trigger_index = wi;
         }
          if (trigger == 1 && (wi - trigger_index >= (1-POURCENTAGE_AVANT)*BUFFER_TRIGGER)) {
-            pthread_mutex_lock(&g_mutex);
+            //pthread_mutex_lock(&g_mutex);
             g_trigger_mode = 1;
 
             int j = 0;
@@ -68,7 +67,7 @@ void *acquisition_stm32(void *arg) {
                 trig[j++] = g_buffer[((1*i) % TAILLE_BUFFER + TAILLE_BUFFER) % TAILLE_BUFFER];
                 
             }
-            pthread_mutex_unlock(&g_mutex);
+           // pthread_mutex_unlock(&g_mutex);
         }
 
             
@@ -118,10 +117,30 @@ void *thread_csv(void *arg) {
 // ====================================================================
 // PROGRAMME PRINCIPAL
 // ====================================================================
-int main() {
+int main(int argc, char *argv[]) {
     pthread_t th_acq, th_csv, th_display;
+    char port_name[50];
 
-    if (init_liaison_serie() != 0) return 1;
+    // ---  Détection du port série (Hybride) ---
+    if (argc > 1) {
+        strncpy(port_name, argv[1], sizeof(port_name) - 1);
+        printf("Port specifie manuellement : %s\n", port_name);
+    } else {
+        char* port_detecte = detecter_port_auto();
+        if (port_detecte != NULL) {
+            strncpy(port_name, port_detecte, sizeof(port_name) - 1);
+            printf("Port detecte automatiquement : %s\n", port_name);
+        } else {
+            printf("Aucune carte STM32 detectee. Passage en mode DEMO...\n");
+            // On force un nom bidon pour que Serie.c bascule en mode simulation
+            strncpy(port_name, "SIMULATION", sizeof(port_name) - 1); 
+            // On laisse le code avancer en mode simulation 
+        }
+    }
+    // -------------------------------------------------
+
+    // On passe la variable port_name qu'on vient de préparer
+    if (init_liaison_serie(port_name) != 0) return 1;
     envoyer_commande_serie('c');
 
     // On lance les 3 ouvriers
@@ -129,7 +148,7 @@ int main() {
     pthread_create(&th_csv, NULL, thread_csv, NULL);
     
     // Pour l'affichage, on peut soit créer un thread, soit l'appeler en direct
-    // Pour l'instant la boucle display() de Enzo , donc on l'appelle à la fin , il suffira si on veut après de le mettre en declaration thhread 
+    // Pour l'instant la boucle display() de Enzo , donc on l'appelle à la fin
     display2(); 
 
     g_running = 0;
