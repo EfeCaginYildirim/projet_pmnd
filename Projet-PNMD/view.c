@@ -58,9 +58,12 @@ static void view_draw_labels(SDL_Renderer *renderer, TTF_Font *font,
         int px = m->ox + d * m->plot_w / NDIV_X;
         double t_val = d * m->secs_per_div;
         char lbl[16];
-        if (t_val >= 1.0)        snprintf(lbl, sizeof(lbl), "%.1fs",  t_val);
-        else if (t_val >= 0.001) snprintf(lbl, sizeof(lbl), "%.1fms", t_val * 1000.0);
-        else                     snprintf(lbl, sizeof(lbl), "%.0fµs", t_val * 1e6);
+        if (t_val >= 1.0)        
+            snprintf(lbl, sizeof(lbl), "%.1fs",  t_val);
+        else if (t_val >= 0.001) 
+            snprintf(lbl, sizeof(lbl), "%.1fms", t_val * 1000.0);
+        else                     
+            snprintf(lbl, sizeof(lbl), "%.0fµs", t_val * 1e6);
         SDL_Surface *s = TTF_RenderUTF8_Blended(font, lbl, blanc);
         if (s) {
             SDL_Texture *t = SDL_CreateTextureFromSurface(renderer, s);
@@ -141,7 +144,8 @@ static void view_draw_signal_normal(SDL_Renderer *renderer, OscModel *m,
     for (int px = 0; px < m->plot_w - 1; px++) {
         int i1 = (int)((double) px      / (m->plot_w - 1) * (m->snap_count - 1));
         int i2 = (int)((double)(px + 1) / (m->plot_w - 1) * (m->snap_count - 1));
-        if (i2 >= m->snap_count) i2 = m->snap_count - 1;
+        if (i2 >= m->snap_count) 
+            i2 = m->snap_count - 1;
 
         double v1, v2;
         if (m->snap_count > m->plot_w) {
@@ -159,10 +163,14 @@ static void view_draw_signal_normal(SDL_Renderer *renderer, OscModel *m,
 
         int y1 = m->oy - (int)(v1 * pixels_per_volt);
         int y2 = m->oy - (int)(v2 * pixels_per_volt);
-        if (y1 < m->plot_top)              y1 = m->plot_top;
-        if (y1 > m->plot_top + m->plot_h)  y1 = m->plot_top + m->plot_h;
-        if (y2 < m->plot_top)              y2 = m->plot_top;
-        if (y2 > m->plot_top + m->plot_h)  y2 = m->plot_top + m->plot_h;
+        if (y1 < m->plot_top)              
+            y1 = m->plot_top;
+        if (y1 > m->plot_top + m->plot_h)  
+            y1 = m->plot_top + m->plot_h;
+        if (y2 < m->plot_top)              
+            y2 = m->plot_top;
+        if (y2 > m->plot_top + m->plot_h)  
+            y2 = m->plot_top + m->plot_h;
 
         if (m->snap_count > m->plot_w)
             SDL_RenderDrawLine(renderer, m->ox + px, y1, m->ox + px, y2);
@@ -183,8 +191,10 @@ static void view_draw_signal_trigger(SDL_Renderer *renderer, OscModel *m,
         if (BUFFER_TRIGGER > m->plot_w) {
             double max = trig[i1], min = trig[i1];
             for (int i = i1; i < i2; i++) {
-                if (trig[i] > max) max = trig[i];
-                if (trig[i] < min) min = trig[i];
+                if (trig[i] > max) 
+                    max = trig[i];
+                if (trig[i] < min) 
+                    min = trig[i];
             }
             v1 = adc_to_volts((int)max);
             v2 = adc_to_volts((int)min);
@@ -195,10 +205,14 @@ static void view_draw_signal_trigger(SDL_Renderer *renderer, OscModel *m,
 
         int y1 = m->oy - (int)(v1 * pixels_per_volt);
         int y2 = m->oy - (int)(v2 * pixels_per_volt);
-        if (y1 < m->plot_top)              y1 = m->plot_top;
-        if (y1 > m->plot_top + m->plot_h)  y1 = m->plot_top + m->plot_h;
-        if (y2 < m->plot_top)              y2 = m->plot_top;
-        if (y2 > m->plot_top + m->plot_h)  y2 = m->plot_top + m->plot_h;
+        if (y1 < m->plot_top)              
+            y1 = m->plot_top;
+        if (y1 > m->plot_top + m->plot_h)  
+            y1 = m->plot_top + m->plot_h;
+        if (y2 < m->plot_top)              
+            y2 = m->plot_top;
+        if (y2 > m->plot_top + m->plot_h)  
+            y2 = m->plot_top + m->plot_h;
 
         int trig_index_px = (int)(POURCENTAGE_AVANT * BUFFER_TRIGGER);
         int trigger_px    = (trig_index_px * (m->plot_w - 1)) / (BUFFER_TRIGGER - 1);
@@ -274,19 +288,28 @@ static void view_draw_cursors(SDL_Renderer *renderer, TTF_Font *font,
         if (g_trigger_mode) {
             i1 = (int)((double)px1 / (m->plot_w - 1) * (BUFFER_TRIGGER - 1));
             i2 = (int)((double)px2 / (m->plot_w - 1) * (BUFFER_TRIGGER - 1));
-            if (i1 < 0) i1 = 0;
-            if (i1 >= BUFFER_TRIGGER) i1 = BUFFER_TRIGGER - 1;
-            if (i2 < 0) i2 = 0;
-            if (i2 >= BUFFER_TRIGGER) i2 = BUFFER_TRIGGER - 1;
+            if (i1 < 0) 
+                i1 = 0;
+            if (i1 >= BUFFER_TRIGGER) 
+                i1 = BUFFER_TRIGGER - 1;
+            if (i2 < 0) 
+                i2 = 0;
+            if (i2 >= BUFFER_TRIGGER) 
+                i2 = BUFFER_TRIGGER - 1;
+
             v1 = adc_to_volts(trig[i1]);
             v2 = adc_to_volts(trig[i2]);
         } else {
             i1 = (int)((double)px1 / (m->plot_w - 1) * (m->snap_count - 1));
             i2 = (int)((double)px2 / (m->plot_w - 1) * (m->snap_count - 1));
-            if (i1 < 0) i1 = 0;
-            if (m->snap_count > 0 && i1 >= m->snap_count) i1 = m->snap_count - 1;
-            if (i2 < 0) i2 = 0;
-            if (m->snap_count > 0 && i2 >= m->snap_count) i2 = m->snap_count - 1;
+            if (i1 < 0) 
+                i1 = 0;
+            if (m->snap_count > 0 && i1 >= m->snap_count) 
+                i1 = m->snap_count - 1;
+            if (i2 < 0) 
+                i2 = 0;
+            if (m->snap_count > 0 && i2 >= m->snap_count) 
+                i2 = m->snap_count - 1;
             v1 = adc_to_volts(m->snap[i1]);
             v2 = adc_to_volts(m->snap[i2]);
         }
@@ -294,17 +317,23 @@ static void view_draw_cursors(SDL_Renderer *renderer, TTF_Font *font,
         double dv = v2 - v1;
         char dt_str[32], dv_str[32], f_str[32];
 
-        if (adt >= 1.0)        snprintf(dt_str, sizeof(dt_str), "Δt=%.3fs",  dt);
-        else if (adt >= 0.001) snprintf(dt_str, sizeof(dt_str), "Δt=%.2fms", dt * 1000.0);
-        else                   snprintf(dt_str, sizeof(dt_str), "Δt=%.1fµs", dt * 1e6);
+        if (adt >= 1.0)        
+            snprintf(dt_str, sizeof(dt_str), "Δt=%.3fs",  dt);
+        else if (adt >= 0.001) 
+            snprintf(dt_str, sizeof(dt_str), "Δt=%.2fms", dt * 1000.0);
+        else                   
+            snprintf(dt_str, sizeof(dt_str), "Δt=%.1fµs", dt * 1e6);
 
         snprintf(dv_str, sizeof(dv_str), "ΔV=%.3fV", dv);
 
         if (adt > 1e-9) {
             double f = 1.0 / adt;
-            if (f >= 1e6)      snprintf(f_str, sizeof(f_str), "f=%.2fMHz", f / 1e6);
-            else if (f >= 1e3) snprintf(f_str, sizeof(f_str), "f=%.2fkHz", f / 1e3);
-            else               snprintf(f_str, sizeof(f_str), "f=%.3fHz",  f);
+            if (f >= 1e6)      
+                snprintf(f_str, sizeof(f_str), "f=%.2fMHz", f / 1e6);
+            else if (f >= 1e3) 
+                snprintf(f_str, sizeof(f_str), "f=%.2fkHz", f / 1e3);
+            else               
+                snprintf(f_str, sizeof(f_str), "f=%.3fHz",  f);
         } else {
             snprintf(f_str, sizeof(f_str), "f=---");
         }

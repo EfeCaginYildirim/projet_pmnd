@@ -94,8 +94,10 @@ void model_update_timings(OscModel *m) {
         m->secs_per_div   = m->total_secs / NDIV_X;
     }
 
-    if (m->samples_needed < 2)             m->samples_needed = 2;
-    if (m->samples_needed > TAILLE_BUFFER) m->samples_needed = TAILLE_BUFFER;
+    if (m->samples_needed < 2)             
+        m->samples_needed = 2;
+    if (m->samples_needed > TAILLE_BUFFER) 
+        m->samples_needed = TAILLE_BUFFER;
 }
 
 void model_update_snapshot(OscModel *m) {
