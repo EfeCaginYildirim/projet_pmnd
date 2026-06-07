@@ -1,0 +1,11 @@
+<map id="port_detection.c" name="port_detection.c">
+<area shape="rect" id="Node000001" title="Implémentation de la détection automatique du port série." alt="" coords="160,5,274,31"/>
+<area shape="rect" id="Node000002" href="$port__detection_8h.html" title="Détection automatique du port série (COM sur Windows, /dev/tty sur Linux/macOS)." alt="" coords="5,79,120,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,32,104,75,101,70,188,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="144,79,205,105"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="212,30,191,67,188,64,208,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="229,79,293,105"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="226,29,248,66,243,65,223,34"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="317,79,360,105"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="238,29,307,71,302,71,237,34"/>
+</map>

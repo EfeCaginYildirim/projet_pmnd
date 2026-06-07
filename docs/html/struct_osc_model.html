@@ -1,0 +1,617 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Projet PNMD - Mesure Énergie: Référence de la structure OscModel</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Projet PNMD - Mesure Énergie<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Oscilloscope numérique temps réel avec acquisition STM32 et affichage SDL2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_osc_model.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence de la structure OscModel</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>État complet de l'oscilloscope.  
+ <a href="#details">Plus de détails...</a></p>
+
+<p><code>#include &lt;<a class="el" href="model_8h_source.html">model.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Champs de données</h2></td></tr>
+<tr class="memitem:a422048c88d453510867f7339a418ee11" id="r_a422048c88d453510867f7339a418ee11"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a422048c88d453510867f7339a418ee11">tb_index</a></td></tr>
+<tr class="memitem:ae8d906bf0b88fc7e71edacd0b46adf30" id="r_ae8d906bf0b88fc7e71edacd0b46adf30"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae8d906bf0b88fc7e71edacd0b46adf30">vs_index</a></td></tr>
+<tr class="memitem:a00fec0ce6d7cf195607907cbebe31f99" id="r_a00fec0ce6d7cf195607907cbebe31f99"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a00fec0ce6d7cf195607907cbebe31f99">paused</a></td></tr>
+<tr class="memitem:ab9909deca10c9fc007d6c6afc1fbc604" id="r_ab9909deca10c9fc007d6c6afc1fbc604"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab9909deca10c9fc007d6c6afc1fbc604">diff_mode</a></td></tr>
+<tr class="memitem:a77c226785a0445201f32195baea6cd8c" id="r_a77c226785a0445201f32195baea6cd8c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a77c226785a0445201f32195baea6cd8c">cur1_x</a></td></tr>
+<tr class="memitem:aa271b1aa6b199a86f71c77ffc11ae8b1" id="r_aa271b1aa6b199a86f71c77ffc11ae8b1"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aa271b1aa6b199a86f71c77ffc11ae8b1">cur2_x</a></td></tr>
+<tr class="memitem:adb9198d7ec44f1877c022f8d9d4fc304" id="r_adb9198d7ec44f1877c022f8d9d4fc304"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#adb9198d7ec44f1877c022f8d9d4fc304">cur1_dragging</a></td></tr>
+<tr class="memitem:a643b473f111b5138b7946d2fb21b53be" id="r_a643b473f111b5138b7946d2fb21b53be"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a643b473f111b5138b7946d2fb21b53be">cur2_dragging</a></td></tr>
+<tr class="memitem:a6087f2651ce7c73dfa1b64dbcf17f52c" id="r_a6087f2651ce7c73dfa1b64dbcf17f52c"><td class="memItemLeft">int *&#160;</td><td class="memItemRight"><a class="el" href="#a6087f2651ce7c73dfa1b64dbcf17f52c">snap</a></td></tr>
+<tr class="memitem:a6015022dbb7e885f28ea79f87e9f60d3" id="r_a6015022dbb7e885f28ea79f87e9f60d3"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a6015022dbb7e885f28ea79f87e9f60d3">snap_count</a></td></tr>
+<tr class="memitem:a50ea23eb80bb5eab965ee507b60fff6a" id="r_a50ea23eb80bb5eab965ee507b60fff6a"><td class="memItemLeft">long&#160;</td><td class="memItemRight"><a class="el" href="#a50ea23eb80bb5eab965ee507b60fff6a">snap_write_index</a></td></tr>
+<tr class="memitem:a9054582591e799754af4ad6b7b31ff25" id="r_a9054582591e799754af4ad6b7b31ff25"><td class="memItemLeft">char&#160;</td><td class="memItemRight"><a class="el" href="#a9054582591e799754af4ad6b7b31ff25">seuil_str</a> [16]</td></tr>
+<tr class="memitem:a1f96ad1bb9f2b80582aa40002c8c3a09" id="r_a1f96ad1bb9f2b80582aa40002c8c3a09"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a1f96ad1bb9f2b80582aa40002c8c3a09">seuil_editing</a></td></tr>
+<tr class="memitem:ade695a758871d85dba1b9fcc292a997d" id="r_ade695a758871d85dba1b9fcc292a997d"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ade695a758871d85dba1b9fcc292a997d">secs_per_div</a></td></tr>
+<tr class="memitem:a1465fdb1168aa8b432b2c87b1e7d24a6" id="r_a1465fdb1168aa8b432b2c87b1e7d24a6"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a1465fdb1168aa8b432b2c87b1e7d24a6">total_secs</a></td></tr>
+<tr class="memitem:ad26fb79ae4bd41bde271d476a03de36a" id="r_ad26fb79ae4bd41bde271d476a03de36a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ad26fb79ae4bd41bde271d476a03de36a">samples_needed</a></td></tr>
+<tr class="memitem:a303c8e9bd5a86f501f316b32f235a9d0" id="r_a303c8e9bd5a86f501f316b32f235a9d0"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a303c8e9bd5a86f501f316b32f235a9d0">ox</a></td></tr>
+<tr class="memitem:af4ea89179367172557ed6ece3024bf10" id="r_af4ea89179367172557ed6ece3024bf10"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af4ea89179367172557ed6ece3024bf10">oy</a></td></tr>
+<tr class="memitem:a4d47b11c1eaf887d8c8942eba3c2d21a" id="r_a4d47b11c1eaf887d8c8942eba3c2d21a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a4d47b11c1eaf887d8c8942eba3c2d21a">plot_w</a></td></tr>
+<tr class="memitem:a16d17377b1f651a863838ac8d11e33b6" id="r_a16d17377b1f651a863838ac8d11e33b6"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a16d17377b1f651a863838ac8d11e33b6">plot_h</a></td></tr>
+<tr class="memitem:a283217e9d42be9ecc34771c10884043e" id="r_a283217e9d42be9ecc34771c10884043e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a283217e9d42be9ecc34771c10884043e">plot_top</a></td></tr>
+<tr class="memitem:ae497f337afb91146f062a686bf677f42" id="r_ae497f337afb91146f062a686bf677f42"><td class="memItemLeft">SDL_Rect&#160;</td><td class="memItemRight"><a class="el" href="#ae497f337afb91146f062a686bf677f42">seuil_box</a></td></tr>
+<tr class="memitem:a43cf3d018dc9ceab5a767060f1b5ad88" id="r_a43cf3d018dc9ceab5a767060f1b5ad88"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a43cf3d018dc9ceab5a767060f1b5ad88">running</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>État complet de l'oscilloscope. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00054">54</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Documentation des champs</h2>
+<a id="adb9198d7ec44f1877c022f8d9d4fc304" name="adb9198d7ec44f1877c022f8d9d4fc304"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb9198d7ec44f1877c022f8d9d4fc304">&#9670;&#160;</a></span>cur1_dragging</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::cur1_dragging</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Flag indiquant si le curseur 1 est en cours de déplacement. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00064">64</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, et <a class="el" href="model_8c_source.html#l00056">model_init()</a>.</p>
+
+</div>
+</div>
+<a id="a77c226785a0445201f32195baea6cd8c" name="a77c226785a0445201f32195baea6cd8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77c226785a0445201f32195baea6cd8c">&#9670;&#160;</a></span>cur1_x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::cur1_x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Position X du curseur 1. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00062">62</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, et <a class="el" href="model_8c_source.html#l00056">model_init()</a>.</p>
+
+</div>
+</div>
+<a id="a643b473f111b5138b7946d2fb21b53be" name="a643b473f111b5138b7946d2fb21b53be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a643b473f111b5138b7946d2fb21b53be">&#9670;&#160;</a></span>cur2_dragging</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::cur2_dragging</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Flag indiquant si le curseur 2 est en cours de déplacement. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00065">65</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, et <a class="el" href="model_8c_source.html#l00056">model_init()</a>.</p>
+
+</div>
+</div>
+<a id="aa271b1aa6b199a86f71c77ffc11ae8b1" name="aa271b1aa6b199a86f71c77ffc11ae8b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa271b1aa6b199a86f71c77ffc11ae8b1">&#9670;&#160;</a></span>cur2_x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::cur2_x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Position X du curseur 2. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00063">63</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, et <a class="el" href="model_8c_source.html#l00056">model_init()</a>.</p>
+
+</div>
+</div>
+<a id="ab9909deca10c9fc007d6c6afc1fbc604" name="ab9909deca10c9fc007d6c6afc1fbc604"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9909deca10c9fc007d6c6afc1fbc604">&#9670;&#160;</a></span>diff_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::diff_mode</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Mode curseurs différentiels actif (1) ou non (0). </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00061">61</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, <a class="el" href="model_8c_source.html#l00056">model_init()</a>, et <a class="el" href="view_8c_source.html#l00381">view_render()</a>.</p>
+
+</div>
+</div>
+<a id="a303c8e9bd5a86f501f316b32f235a9d0" name="a303c8e9bd5a86f501f316b32f235a9d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a303c8e9bd5a86f501f316b32f235a9d0">&#9670;&#160;</a></span>ox</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::ox</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Coordonnée X de l'origine du tracé. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00082">82</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, <a class="el" href="model_8c_source.html#l00056">model_init()</a>, et <a class="el" href="model_8c_source.html#l00077">model_update_geometry()</a>.</p>
+
+</div>
+</div>
+<a id="af4ea89179367172557ed6ece3024bf10" name="af4ea89179367172557ed6ece3024bf10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4ea89179367172557ed6ece3024bf10">&#9670;&#160;</a></span>oy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::oy</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Coordonnée Y de l'origine du tracé. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00083">83</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="model_8c_source.html#l00056">model_init()</a>, et <a class="el" href="model_8c_source.html#l00077">model_update_geometry()</a>.</p>
+
+</div>
+</div>
+<a id="a00fec0ce6d7cf195607907cbebe31f99" name="a00fec0ce6d7cf195607907cbebe31f99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00fec0ce6d7cf195607907cbebe31f99">&#9670;&#160;</a></span>paused</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::paused</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Flag indiquant si l'affichage est en pause. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00058">58</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, <a class="el" href="model_8c_source.html#l00056">model_init()</a>, et <a class="el" href="model_8c_source.html#l00101">model_update_snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a16d17377b1f651a863838ac8d11e33b6" name="a16d17377b1f651a863838ac8d11e33b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16d17377b1f651a863838ac8d11e33b6">&#9670;&#160;</a></span>plot_h</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::plot_h</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Hauteur de la zone de tracé. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00085">85</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, <a class="el" href="model_8c_source.html#l00056">model_init()</a>, <a class="el" href="model_8c_source.html#l00077">model_update_geometry()</a>, et <a class="el" href="view_8c_source.html#l00381">view_render()</a>.</p>
+
+</div>
+</div>
+<a id="a283217e9d42be9ecc34771c10884043e" name="a283217e9d42be9ecc34771c10884043e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a283217e9d42be9ecc34771c10884043e">&#9670;&#160;</a></span>plot_top</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::plot_top</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Coordonnée Y du haut de la zone de tracé. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00086">86</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, <a class="el" href="model_8c_source.html#l00056">model_init()</a>, et <a class="el" href="model_8c_source.html#l00077">model_update_geometry()</a>.</p>
+
+</div>
+</div>
+<a id="a4d47b11c1eaf887d8c8942eba3c2d21a" name="a4d47b11c1eaf887d8c8942eba3c2d21a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d47b11c1eaf887d8c8942eba3c2d21a">&#9670;&#160;</a></span>plot_w</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::plot_w</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Largeur de la zone de tracé. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00084">84</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, <a class="el" href="model_8c_source.html#l00056">model_init()</a>, et <a class="el" href="model_8c_source.html#l00077">model_update_geometry()</a>.</p>
+
+</div>
+</div>
+<a id="a43cf3d018dc9ceab5a767060f1b5ad88" name="a43cf3d018dc9ceab5a767060f1b5ad88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43cf3d018dc9ceab5a767060f1b5ad88">&#9670;&#160;</a></span>running</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::running</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Flag principal de la boucle d'exécution. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00090">90</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, <a class="el" href="display2_8c_source.html#l00016">display2()</a>, et <a class="el" href="model_8c_source.html#l00056">model_init()</a>.</p>
+
+</div>
+</div>
+<a id="ad26fb79ae4bd41bde271d476a03de36a" name="ad26fb79ae4bd41bde271d476a03de36a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad26fb79ae4bd41bde271d476a03de36a">&#9670;&#160;</a></span>samples_needed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::samples_needed</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Nombre d'échantillons nécessaires pour couvrir l'écran. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00079">79</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="model_8c_source.html#l00101">model_update_snapshot()</a>, et <a class="el" href="model_8c_source.html#l00087">model_update_timings()</a>.</p>
+
+</div>
+</div>
+<a id="ade695a758871d85dba1b9fcc292a997d" name="ade695a758871d85dba1b9fcc292a997d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade695a758871d85dba1b9fcc292a997d">&#9670;&#160;</a></span>secs_per_div</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double OscModel::secs_per_div</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Secondes par division (d'après tb_index). </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00077">77</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="model_8c_source.html#l00087">model_update_timings()</a>.</p>
+
+</div>
+</div>
+<a id="ae497f337afb91146f062a686bf677f42" name="ae497f337afb91146f062a686bf677f42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae497f337afb91146f062a686bf677f42">&#9670;&#160;</a></span>seuil_box</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SDL_Rect OscModel::seuil_box</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Zone cliquable pour l'édition du seuil. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00087">87</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, et <a class="el" href="model_8c_source.html#l00077">model_update_geometry()</a>.</p>
+
+</div>
+</div>
+<a id="a1f96ad1bb9f2b80582aa40002c8c3a09" name="a1f96ad1bb9f2b80582aa40002c8c3a09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f96ad1bb9f2b80582aa40002c8c3a09">&#9670;&#160;</a></span>seuil_editing</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::seuil_editing</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Flag indiquant si l'utilisateur édite le seuil. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00074">74</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, et <a class="el" href="model_8c_source.html#l00056">model_init()</a>.</p>
+
+</div>
+</div>
+<a id="a9054582591e799754af4ad6b7b31ff25" name="a9054582591e799754af4ad6b7b31ff25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9054582591e799754af4ad6b7b31ff25">&#9670;&#160;</a></span>seuil_str</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char OscModel::seuil_str[16]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Chaîne contenant la valeur du seuil en cours d'édition. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00073">73</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, et <a class="el" href="model_8c_source.html#l00056">model_init()</a>.</p>
+
+</div>
+</div>
+<a id="a6087f2651ce7c73dfa1b64dbcf17f52c" name="a6087f2651ce7c73dfa1b64dbcf17f52c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6087f2651ce7c73dfa1b64dbcf17f52c">&#9670;&#160;</a></span>snap</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int* OscModel::snap</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Tampon local des échantillons pour le rendu. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00068">68</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="model_8c_source.html#l00117">model_free()</a>, <a class="el" href="model_8c_source.html#l00056">model_init()</a>, et <a class="el" href="model_8c_source.html#l00101">model_update_snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a6015022dbb7e885f28ea79f87e9f60d3" name="a6015022dbb7e885f28ea79f87e9f60d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6015022dbb7e885f28ea79f87e9f60d3">&#9670;&#160;</a></span>snap_count</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::snap_count</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Nombre d'échantillons dans le snapshot. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00069">69</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="model_8c_source.html#l00056">model_init()</a>, et <a class="el" href="model_8c_source.html#l00101">model_update_snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a50ea23eb80bb5eab965ee507b60fff6a" name="a50ea23eb80bb5eab965ee507b60fff6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50ea23eb80bb5eab965ee507b60fff6a">&#9670;&#160;</a></span>snap_write_index</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">long OscModel::snap_write_index</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Index d'écriture lors de la copie du snapshot. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00070">70</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="model_8c_source.html#l00056">model_init()</a>.</p>
+
+</div>
+</div>
+<a id="a422048c88d453510867f7339a418ee11" name="a422048c88d453510867f7339a418ee11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a422048c88d453510867f7339a418ee11">&#9670;&#160;</a></span>tb_index</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::tb_index</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Indice de la base de temps courante. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00056">56</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, <a class="el" href="model_8c_source.html#l00056">model_init()</a>, et <a class="el" href="model_8c_source.html#l00087">model_update_timings()</a>.</p>
+
+</div>
+</div>
+<a id="a1465fdb1168aa8b432b2c87b1e7d24a6" name="a1465fdb1168aa8b432b2c87b1e7d24a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1465fdb1168aa8b432b2c87b1e7d24a6">&#9670;&#160;</a></span>total_secs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double OscModel::total_secs</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Temps total visible sur l'écran (secs_per_div * NDIV_X). </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00078">78</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="model_8c_source.html#l00087">model_update_timings()</a>.</p>
+
+</div>
+</div>
+<a id="ae8d906bf0b88fc7e71edacd0b46adf30" name="ae8d906bf0b88fc7e71edacd0b46adf30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8d906bf0b88fc7e71edacd0b46adf30">&#9670;&#160;</a></span>vs_index</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int OscModel::vs_index</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Indice de l'échelle de tension courante. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8h_source.html#l00057">57</a> du fichier <a class="el" href="model_8h_source.html">model.h</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="controller_8c_source.html#l00015">controller_handle_events()</a>, <a class="el" href="model_8c_source.html#l00056">model_init()</a>, et <a class="el" href="view_8c_source.html#l00381">view_render()</a>.</p>
+
+</div>
+</div>
+<hr/>La documentation de cette structure a été générée à partir du fichier suivant :<ul>
+<li><a class="el" href="model_8h_source.html">model.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="struct_osc_model.html">OscModel</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

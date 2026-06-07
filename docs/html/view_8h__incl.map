@@ -1,0 +1,12 @@
+<map id="view.h" name="view.h">
+<area shape="rect" id="Node000001" title="Gestion du rendu graphique (SDL2) de l&#39;oscilloscope." alt="" coords="72,5,130,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,64,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,34,58,69,54,66,91,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="62,153,140,178"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="104,30,104,138,99,137,99,33"/>
+<area shape="rect" id="Node000004" href="$model_8h.html" title="Définitions et structures de données pour le modèle de l&#39;oscilloscope." alt="" coords="138,79,206,105"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="113,29,152,67,147,68,112,34"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="163,104,125,144,122,139,158,106"/>
+<area shape="rect" id="Node000005" href="$display2_8h.html" title="Fonctions d&#39;affichage et de conversion pour l&#39;oscilloscope." alt="" coords="164,153,244,178"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="179,103,195,139,190,138,176,107"/>
+</map>

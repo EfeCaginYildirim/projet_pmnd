@@ -1,0 +1,510 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Projet PNMD - Mesure Énergie: Référence du fichier model.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Projet PNMD - Mesure Énergie<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Oscilloscope numérique temps réel avec acquisition STM32 et affichage SDL2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('model_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier model.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implémentation du modèle de l'oscilloscope et de ses mises à jour.  
+<a href="#details">Plus de détails...</a></p>
+<div class="textblock"><code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="model_8h_source.html">model.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de model.c:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="model_8c__incl.svg" width="395" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="model_8c_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:a59723f3c57a84f85bb8f3c6531b84e8d" id="r_a59723f3c57a84f85bb8f3c6531b84e8d"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a59723f3c57a84f85bb8f3c6531b84e8d">adc_to_volts</a> (int raw)</td></tr>
+<tr class="memdesc:a59723f3c57a84f85bb8f3c6531b84e8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convertit une valeur brute de l'ADC en tension (Volts).  <br /></td></tr>
+<tr class="memitem:ad734c0b6d3a757ea1bd2c95d0a1a1745" id="r_ad734c0b6d3a757ea1bd2c95d0a1a1745"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad734c0b6d3a757ea1bd2c95d0a1a1745">format_timebase</a> (char *out, size_t sz, double secs_per_div)</td></tr>
+<tr class="memdesc:ad734c0b6d3a757ea1bd2c95d0a1a1745"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formate une durée de manière lisible (ms, µs, etc.).  <br /></td></tr>
+<tr class="memitem:ad78d14e6f9a7ae0ae063a98d2ac9b1a5" id="r_ad78d14e6f9a7ae0ae063a98d2ac9b1a5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad78d14e6f9a7ae0ae063a98d2ac9b1a5">model_init</a> (<a class="el" href="struct_osc_model.html">OscModel</a> *m)</td></tr>
+<tr class="memdesc:ad78d14e6f9a7ae0ae063a98d2ac9b1a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise le modèle de l'oscilloscope avec ses valeurs par défaut.  <br /></td></tr>
+<tr class="memitem:ad2147a365a7e5b61b0d8325521e5ec54" id="r_ad2147a365a7e5b61b0d8325521e5ec54"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad2147a365a7e5b61b0d8325521e5ec54">model_update_geometry</a> (<a class="el" href="struct_osc_model.html">OscModel</a> *m, int width, int height)</td></tr>
+<tr class="memdesc:ad2147a365a7e5b61b0d8325521e5ec54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Met à jour la géométrie du tracé en fonction de la taille de la fenêtre.  <br /></td></tr>
+<tr class="memitem:a8ebce2eabbe639832f44158b0d994fec" id="r_a8ebce2eabbe639832f44158b0d994fec"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8ebce2eabbe639832f44158b0d994fec">model_update_timings</a> (<a class="el" href="struct_osc_model.html">OscModel</a> *m)</td></tr>
+<tr class="memdesc:a8ebce2eabbe639832f44158b0d994fec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Met à jour les grandeurs temporelles (secs_per_div, etc.) selon la configuration.  <br /></td></tr>
+<tr class="memitem:a6703d9f91c0e3161ff7af5e24020f8cd" id="r_a6703d9f91c0e3161ff7af5e24020f8cd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6703d9f91c0e3161ff7af5e24020f8cd">model_update_snapshot</a> (<a class="el" href="struct_osc_model.html">OscModel</a> *m)</td></tr>
+<tr class="memdesc:a6703d9f91c0e3161ff7af5e24020f8cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Met à jour le snapshot local à partir du buffer global partagé.  <br /></td></tr>
+<tr class="memitem:ac9f3e9cbef0b166b44a5b74c8262f3a4" id="r_ac9f3e9cbef0b166b44a5b74c8262f3a4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac9f3e9cbef0b166b44a5b74c8262f3a4">model_free</a> (<a class="el" href="struct_osc_model.html">OscModel</a> *m)</td></tr>
+<tr class="memdesc:ac9f3e9cbef0b166b44a5b74c8262f3a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libère les ressources (mémoire dynamique) associées au modèle.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a5e462a9a79296a50e70913321142c896" id="r_a5e462a9a79296a50e70913321142c896"><td class="memItemLeft">const double&#160;</td><td class="memItemRight"><a class="el" href="#a5e462a9a79296a50e70913321142c896">TIME_BASES</a> []</td></tr>
+<tr class="memdesc:a5e462a9a79296a50e70913321142c896"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bases de temps disponibles (secondes par division).  <br /></td></tr>
+<tr class="memitem:a3fde19f1f169f317318518afa51be2dd" id="r_a3fde19f1f169f317318518afa51be2dd"><td class="memItemLeft">const double&#160;</td><td class="memItemRight"><a class="el" href="#a3fde19f1f169f317318518afa51be2dd">VOLT_SCALES</a> []</td></tr>
+<tr class="memdesc:a3fde19f1f169f317318518afa51be2dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Échelles Y disponibles (Volts par division).  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Implémentation du modèle de l'oscilloscope et de ses mises à jour. </p>
+
+<p class="definition">Définition dans le fichier <a class="el" href="model_8c_source.html">model.c</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions</h2>
+<a id="a59723f3c57a84f85bb8f3c6531b84e8d" name="a59723f3c57a84f85bb8f3c6531b84e8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59723f3c57a84f85bb8f3c6531b84e8d">&#9670;&#160;</a></span>adc_to_volts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double adc_to_volts </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>raw</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Convertit une valeur brute de l'ADC en tension (Volts). </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">raw</td><td>Valeur brute (0-4095). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>Valeur en Volts. </dd></dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8c_source.html#l00043">43</a> du fichier <a class="el" href="model_8c_source.html">model.c</a>.</p>
+
+</div>
+</div>
+<a id="ad734c0b6d3a757ea1bd2c95d0a1a1745" name="ad734c0b6d3a757ea1bd2c95d0a1a1745"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad734c0b6d3a757ea1bd2c95d0a1a1745">&#9670;&#160;</a></span>format_timebase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void format_timebase </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>sz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>secs_per_div</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Formate une durée de manière lisible (ms, µs, etc.). </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>Buffer de sortie. </td></tr>
+    <tr><td class="paramname">sz</td><td>Taille du buffer de sortie. </td></tr>
+    <tr><td class="paramname">secs_per_div</td><td>Valeur en secondes. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8c_source.html#l00047">47</a> du fichier <a class="el" href="model_8c_source.html">model.c</a>.</p>
+
+</div>
+</div>
+<a id="ac9f3e9cbef0b166b44a5b74c8262f3a4" name="ac9f3e9cbef0b166b44a5b74c8262f3a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9f3e9cbef0b166b44a5b74c8262f3a4">&#9670;&#160;</a></span>model_free()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void model_free </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_osc_model.html">OscModel</a> *</td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Libère les ressources (mémoire dynamique) associées au modèle. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">m</td><td>Pointeur vers le modèle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8c_source.html#l00117">117</a> du fichier <a class="el" href="model_8c_source.html">model.c</a>.</p>
+
+<p class="reference">Références <a class="el" href="model_8h_source.html#l00068">OscModel::snap</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="display2_8c_source.html#l00016">display2()</a>.</p>
+<div class="dynheader">
+Voici le graphe des appelants de cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="model_8c_ac9f3e9cbef0b166b44a5b74c8262f3a4_icgraph.svg" width="214" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ad78d14e6f9a7ae0ae063a98d2ac9b1a5" name="ad78d14e6f9a7ae0ae063a98d2ac9b1a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad78d14e6f9a7ae0ae063a98d2ac9b1a5">&#9670;&#160;</a></span>model_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void model_init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_osc_model.html">OscModel</a> *</td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initialise le modèle de l'oscilloscope avec ses valeurs par défaut. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">m</td><td>Pointeur vers le modèle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8c_source.html#l00056">56</a> du fichier <a class="el" href="model_8c_source.html">model.c</a>.</p>
+
+<p class="reference">Références <a class="el" href="model_8h_source.html#l00064">OscModel::cur1_dragging</a>, <a class="el" href="model_8h_source.html#l00062">OscModel::cur1_x</a>, <a class="el" href="model_8h_source.html#l00065">OscModel::cur2_dragging</a>, <a class="el" href="model_8h_source.html#l00063">OscModel::cur2_x</a>, <a class="el" href="model_8h_source.html#l00061">OscModel::diff_mode</a>, <a class="el" href="model_8h_source.html#l00082">OscModel::ox</a>, <a class="el" href="model_8h_source.html#l00083">OscModel::oy</a>, <a class="el" href="model_8h_source.html#l00058">OscModel::paused</a>, <a class="el" href="model_8h_source.html#l00085">OscModel::plot_h</a>, <a class="el" href="model_8h_source.html#l00086">OscModel::plot_top</a>, <a class="el" href="model_8h_source.html#l00084">OscModel::plot_w</a>, <a class="el" href="model_8h_source.html#l00090">OscModel::running</a>, <a class="el" href="model_8h_source.html#l00074">OscModel::seuil_editing</a>, <a class="el" href="model_8h_source.html#l00073">OscModel::seuil_str</a>, <a class="el" href="model_8h_source.html#l00068">OscModel::snap</a>, <a class="el" href="model_8h_source.html#l00069">OscModel::snap_count</a>, <a class="el" href="model_8h_source.html#l00070">OscModel::snap_write_index</a>, <a class="el" href="display2_8h_source.html#l00010">TAILLE_BUFFER</a>, <a class="el" href="model_8h_source.html#l00056">OscModel::tb_index</a>, et <a class="el" href="model_8h_source.html#l00057">OscModel::vs_index</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="display2_8c_source.html#l00016">display2()</a>.</p>
+<div class="dynheader">
+Voici le graphe des appelants de cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="model_8c_ad78d14e6f9a7ae0ae063a98d2ac9b1a5_icgraph.svg" width="208" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ad2147a365a7e5b61b0d8325521e5ec54" name="ad2147a365a7e5b61b0d8325521e5ec54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2147a365a7e5b61b0d8325521e5ec54">&#9670;&#160;</a></span>model_update_geometry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void model_update_geometry </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_osc_model.html">OscModel</a> *</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>width</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>height</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Met à jour la géométrie du tracé en fonction de la taille de la fenêtre. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">m</td><td>Pointeur vers le modèle. </td></tr>
+    <tr><td class="paramname">width</td><td>Largeur de la fenêtre SDL. </td></tr>
+    <tr><td class="paramname">height</td><td>Hauteur de la fenêtre SDL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8c_source.html#l00077">77</a> du fichier <a class="el" href="model_8c_source.html">model.c</a>.</p>
+
+<p class="reference">Références <a class="el" href="model_8h_source.html#l00082">OscModel::ox</a>, <a class="el" href="model_8h_source.html#l00083">OscModel::oy</a>, <a class="el" href="model_8h_source.html#l00085">OscModel::plot_h</a>, <a class="el" href="model_8h_source.html#l00086">OscModel::plot_top</a>, <a class="el" href="model_8h_source.html#l00084">OscModel::plot_w</a>, et <a class="el" href="model_8h_source.html#l00087">OscModel::seuil_box</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="display2_8c_source.html#l00016">display2()</a>.</p>
+<div class="dynheader">
+Voici le graphe des appelants de cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="model_8c_ad2147a365a7e5b61b0d8325521e5ec54_icgraph.svg" width="292" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a6703d9f91c0e3161ff7af5e24020f8cd" name="a6703d9f91c0e3161ff7af5e24020f8cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6703d9f91c0e3161ff7af5e24020f8cd">&#9670;&#160;</a></span>model_update_snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void model_update_snapshot </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_osc_model.html">OscModel</a> *</td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Met à jour le snapshot local à partir du buffer global partagé. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">m</td><td>Pointeur vers le modèle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8c_source.html#l00101">101</a> du fichier <a class="el" href="model_8c_source.html">model.c</a>.</p>
+
+<p class="reference">Références <a class="el" href="model_8h_source.html#l00058">OscModel::paused</a>, <a class="el" href="model_8h_source.html#l00079">OscModel::samples_needed</a>, <a class="el" href="model_8h_source.html#l00068">OscModel::snap</a>, <a class="el" href="model_8h_source.html#l00069">OscModel::snap_count</a>, et <a class="el" href="display2_8h_source.html#l00010">TAILLE_BUFFER</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="display2_8c_source.html#l00016">display2()</a>.</p>
+<div class="dynheader">
+Voici le graphe des appelants de cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="model_8c_a6703d9f91c0e3161ff7af5e24020f8cd_icgraph.svg" width="291" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a8ebce2eabbe639832f44158b0d994fec" name="a8ebce2eabbe639832f44158b0d994fec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ebce2eabbe639832f44158b0d994fec">&#9670;&#160;</a></span>model_update_timings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void model_update_timings </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_osc_model.html">OscModel</a> *</td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Met à jour les grandeurs temporelles (secs_per_div, etc.) selon la configuration. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">m</td><td>Pointeur vers le modèle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8c_source.html#l00087">87</a> du fichier <a class="el" href="model_8c_source.html">model.c</a>.</p>
+
+<p class="reference">Références <a class="el" href="display2_8h_source.html#l00013">BUFFER_TRIGGER</a>, <a class="el" href="model_8h_source.html#l00029">NDIV_X</a>, <a class="el" href="model_8h_source.html#l00079">OscModel::samples_needed</a>, <a class="el" href="model_8h_source.html#l00077">OscModel::secs_per_div</a>, <a class="el" href="display2_8h_source.html#l00010">TAILLE_BUFFER</a>, <a class="el" href="model_8h_source.html#l00056">OscModel::tb_index</a>, <a class="el" href="model_8c_source.html#l00012">TIME_BASES</a>, et <a class="el" href="model_8h_source.html#l00078">OscModel::total_secs</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="display2_8c_source.html#l00016">display2()</a>.</p>
+<div class="dynheader">
+Voici le graphe des appelants de cette fonction :</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="model_8c_a8ebce2eabbe639832f44158b0d994fec_icgraph.svg" width="280" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentation des variables</h2>
+<a id="a5e462a9a79296a50e70913321142c896" name="a5e462a9a79296a50e70913321142c896"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e462a9a79296a50e70913321142c896">&#9670;&#160;</a></span>TIME_BASES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const double TIME_BASES[]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">                        = {</div>
+<div class="line">    0.000001,</div>
+<div class="line">    0.000002,</div>
+<div class="line">    0.000005,</div>
+<div class="line">    0.000010,</div>
+<div class="line">    0.000020,</div>
+<div class="line">    0.000050,</div>
+<div class="line">    0.000100,</div>
+<div class="line">    0.000200,</div>
+<div class="line">    0.000500,</div>
+<div class="line">    0.001000,</div>
+<div class="line">    0.002000,</div>
+<div class="line">    0.005000,</div>
+<div class="line">    0.010000,</div>
+<div class="line">    0.020000,</div>
+<div class="line">    0.050000,</div>
+<div class="line">    0.100000,</div>
+<div class="line">    0.200000,</div>
+<div class="line">    0.500000,</div>
+<div class="line">    1.000000,</div>
+<div class="line">    2.000000,</div>
+<div class="line">    5.000000</div>
+<div class="line">}</div>
+</div><!-- fragment -->
+<p>Bases de temps disponibles (secondes par division). </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8c_source.html#l00012">12</a> du fichier <a class="el" href="model_8c_source.html">model.c</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="model_8c_source.html#l00087">model_update_timings()</a>.</p>
+
+</div>
+</div>
+<a id="a3fde19f1f169f317318518afa51be2dd" name="a3fde19f1f169f317318518afa51be2dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fde19f1f169f317318518afa51be2dd">&#9670;&#160;</a></span>VOLT_SCALES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const double VOLT_SCALES[]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">                         = {</div>
+<div class="line">    0.01, 0.02, 0.05,</div>
+<div class="line">    0.1,  0.2,  0.5,</div>
+<div class="line">    1.0,  2.0,  5.0</div>
+<div class="line">}</div>
+</div><!-- fragment -->
+<p>Échelles Y disponibles (Volts par division). </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="model_8c_source.html#l00037">37</a> du fichier <a class="el" href="model_8c_source.html">model.c</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="view_8c_source.html#l00381">view_render()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="model_8c.html">model.c</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>
