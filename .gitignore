@@ -2,3 +2,9 @@ build/
 .DS_Store/
 .idea/
 .vscode/
+.settings/
+Debug/
+.project
+.cproject
+.mxproject
+*.launch
