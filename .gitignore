@@ -1,4 +1,15 @@
-# macOS
+build/
+.DS_Store/
+.idea/
+.vscode/
+.settings/
+Debug/
+.project
+.cproject
+.mxproject
+*.launch
+
+macOS
 .DS_Store
 .AppleDouble
 .LSOverride

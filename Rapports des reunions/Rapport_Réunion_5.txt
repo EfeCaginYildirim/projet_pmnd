@@ -1,0 +1,30 @@
+Rapport Réunion 5:
+
+
+SDL 
+Librairie animation 2D
+Inclure sdl dans interface gtk car ce n'est pas normalement fais pour ça
+
+2. Mettre des noms parlants sur les branches
+On ne mets pas les binaires sur le dépôt que les fichiers sources
+on travaille sur une branche après on fait un merge ou un rebase sur la branche principale lorsqu'on passe à un autre version
+rebase: se mettre à jour 
+
+3. interruption fin conversion adc  
+interruption données qui arrive par ex changement de mode
+voir fréquence échantillonnage de notre adc
+mode très haute résolution  trigger,
+Utilisation de buffer si adc va plus vite que uart  **
+fonction de récupération liaison série  est ce qu'on est sur la dernière donnée ou est qu'on a raté des données 
+Entre la récupération des données et l'affichage qui ne va pas assez vite, on met en place un buffer qui va enregistrer en attendant qu'on était entrain de gérer l'affichage
+multithreading pour gérer cela thread récup données et affichage
+faire attention à l'accès aux données dans ce cas
+3 thread; affichage, réception, code normal
+
+4. déplacement du curseur tout au long de l'observation
+gérer la base de temps, ... afin de se déplacer sur notre acquisition
+différent mode d'affichage moyenne glissante, valeurs max, ...
+afficher juste durant un intervalle de temps
+trigger gérant l'augmentation brusque de la consommation. on commence à acquérir par exemple à partir de 3V
+faire process de compilation afin que même quelqu'un qui n'est pas dans le projet puisse s'y retrouver
+faire les schémas blocs et les machines d'états

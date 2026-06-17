@@ -126,3 +126,13 @@ Si la carte STM32 est débranchée pendant l'utilisation, l'application s'arrêt
 ```bash
 ./oscillo
 ```
+
+## 7. Organisation du dépôt
+
+Le dépôt est structuré de la manière suivante :
+
+* **`Projet-PNMD/`** : Contient l'ensemble du code source de l'interface PC (Modèle-Vue-Contrôleur, gestion SDL2, threads d'acquisition et de sauvegarde) ainsi que son `Makefile`.
+* **`Rapports des reunions/`** : Regroupe tous les comptes-rendus, suivis de réunions et rapports intermédiaires du projet.
+* **`tools/`** : Contient le fichier binaire compilé de production (`energie.bin`) prêt à être flashé directement sur la carte STM32.
+* **`projet_stm32.zip`** : Archive propre contenant l'intégralité du projet source STM32 (dossiers `Core`, `Drivers` et configuration `.ioc` sous STM32CubeIDE), isolée afin de ne pas interférer avec le code de l'interface PC.
+* **`Ancien model/`** : Fichiers d'historique et anciennes versions de recherche du projet.
