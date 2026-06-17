@@ -1,7 +1,0 @@
-<map id="Serie.h" name="Serie.h">
-<area shape="rect" id="Node000001" title="Gestion de la communication série." alt="" coords="48,5,110,31"/>
-<area shape="rect" id="Node000002" href="$_serie_8c.html" title="Implémentation de la gestion de la communication série (Windows et Linux/macOS)." alt="" coords="5,79,68,105"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="67,43,46,80,42,77,62,45"/>
-<area shape="rect" id="Node000003" href="$main_8c.html" title="Point d&#39;entrée principal de l&#39;application oscilloscope, gestion du thread d&#39;acquisition série." alt="" coords="92,79,152,105"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="95,42,117,79,112,78,93,46"/>
-</map>

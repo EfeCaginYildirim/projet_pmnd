@@ -1,9 +1,0 @@
-<map id="view.h" name="view.h">
-<area shape="rect" id="Node000001" title="Gestion du rendu graphique (SDL2) de l&#39;oscilloscope." alt="" coords="112,5,169,31"/>
-<area shape="rect" id="Node000002" href="$display2_8c.html" title="Implémentation de la boucle principale d&#39;affichage SDL2." alt="" coords="5,79,86,105"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,41,63,81,60,76,109,40"/>
-<area shape="rect" id="Node000003" href="$main_8c.html" title="Point d&#39;entrée principal de l&#39;application oscilloscope, gestion du thread d&#39;acquisition série." alt="" coords="110,79,170,105"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="142,45,143,80,138,77,138,48"/>
-<area shape="rect" id="Node000004" href="$view_8c.html" title="Implémentation du rendu graphique SDL2 pour l&#39;oscilloscope." alt="" coords="194,79,252,105"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="167,39,212,79,206,79,165,44"/>
-</map>

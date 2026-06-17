@@ -12,3 +12,4 @@
 # Editor files
 *.swp
 *~
+build/
