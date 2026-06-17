@@ -1,0 +1,6 @@
+.settings/
+Debug/
+.project
+.cproject
+.mxproject
+*.launch
