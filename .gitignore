@@ -8,3 +8,23 @@ Debug/
 .cproject
 .mxproject
 *.launch
+
+macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Build artifacts
+*.o
+*.a
+*.out
+*.exe
+
+# Editor files
+*.swp
+*~
+build/
+
+.DS_Store
+.idea/
+.vscode/

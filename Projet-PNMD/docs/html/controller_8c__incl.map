@@ -1,0 +1,20 @@
+<map id="controller.c" name="controller.c">
+<area shape="rect" id="Node000001" title="Implémentation de la gestion des événements SDL (clavier, souris) pour l&#39;oscilloscope." alt="" coords="170,5,254,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,70,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,34,83,75,80,70,184,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="94,79,157,105"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="196,34,153,71,150,67,199,30"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="182,79,243,105"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="213,29,215,64,210,62,211,34"/>
+<area shape="rect" id="Node000005" href="$controller_8h.html" title="Gestion des événements utilisateurs (clavier, souris) et mise à jour du modèle." alt="" coords="267,79,352,105"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="229,29,284,69,279,70,228,34"/>
+<area shape="rect" id="Node000007" href="$model_8h.html" title="Définitions et structures de données pour le modèle de l&#39;oscilloscope." alt="" coords="356,153,423,178"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="255,23,313,41,341,56,366,77,383,106,390,138,385,136,378,108,362,81,338,61,311,46,255,28"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="274,153,332,178"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="310,103,308,139,303,136,307,107"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="324,103,368,143,362,142,322,108"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="299,226,376,252"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="383,177,357,216,354,211,379,180"/>
+<area shape="rect" id="Node000009" href="$display2_8h.html" title="Fonctions d&#39;affichage et de conversion pour l&#39;oscilloscope." alt="" coords="400,226,480,252"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="399,176,425,214,420,213,397,181"/>
+</map>

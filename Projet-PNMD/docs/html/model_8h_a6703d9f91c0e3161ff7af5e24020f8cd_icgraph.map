@@ -1,0 +1,5 @@
+<map id="model_update_snapshot" name="model_update_snapshot">
+<area shape="rect" id="Node000001" title="Met à jour le snapshot local à partir du buffer global partagé." alt="" coords="123,5,285,31"/>
+<area shape="rect" id="Node000002" href="$display2_8c.html#a75821fce1b04fbb384ea0354e5b058a7" title="Fonction principale pour initialiser et lancer l&#39;affichage SDL." alt="" coords="5,5,75,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,19,75,21,75,16,110,18"/>
+</map>
